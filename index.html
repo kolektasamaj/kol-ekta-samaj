@@ -1,9 +1,15 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>कोल एकता समाज | Kol Ekta Samaj (KES)</title>
+  <meta name="google-site-verification" content="mnjdbxFfIFGqyJHFkiyUSW6AGH4VxmdPQmqieI7z34I" />
+  <title>कोल एकता समाज (KES) | Kol Ekta Samaj — आधिकारिक पोर्टल</title>
+  <meta name="description" content="कोल एकता समाज (Kol Ekta Samaj - KES) का आधिकारिक डिजिटल पोर्टल। संस्थापक (Founder): राजेश कोल, CEO: रंजीत कोल। सामाजिक एकता, शिक्षा, रोजगार कौशल, महिला सशक्तिकरण और डिजिटल सदस्यता कार्ड।" />
+  <meta name="keywords" content="कोल एकता समाज, Kol Ekta Samaj, KES, Rajesh Kol, राजेश कोल, Ranjit Kol, रंजीत कोल, Kol Ekta Samaj Membership" />
+  <link rel="icon" type="image/jpeg" href="kes-logo.jpg" />
+  <meta property="og:title" content="कोल एकता समाज (KES) | Kol Ekta Samaj" />
+  <meta property="og:description" content="संगठन • शिक्षा • रोजगार • सम्मान — कोल एकता समाज का आधिकारिक डिजिटल मंच।" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -14,18 +20,23 @@
       --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
     header {
       background: linear-gradient(135deg, var(--primary), #1d4ed8);
-      color: #fff; padding: 16px; position: sticky; top: 0; z-index: 100;
+      color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
-    header h1 { font-size: 1.15rem; }
-    header p { font-size: 0.75rem; opacity: 0.9; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .site-logo {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #fbbf24; background: #fff;
+    }
+    header h1 { font-size: 1.1rem; }
+    header p { font-size: 0.72rem; opacity: 0.92; }
     .lang-btn {
       background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer;
+      padding: 6px 11px; border-radius: 6px; font-size: 0.82rem; cursor: pointer;
     }
     .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
     .card {
@@ -36,8 +47,33 @@
     .card p { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
     .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .pillar-box {
-      background: #eff6ff; padding: 10px; border-radius: 8px; text-align: center;
-      font-weight: 600; font-size: 0.85rem; color: var(--primary);
+      background: #eff6ff; padding: 11px 8px; border-radius: 8px; text-align: center;
+      font-weight: 600; font-size: 0.85rem; color: var(--primary); cursor: pointer;
+      border: 1px solid #bfdbfe; transition: 0.2s;
+    }
+    .pillar-box.active-pillar { background: var(--primary); color: #fff; }
+    .pillar-detail {
+      margin-top: 10px; padding: 12px; background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: 8px; font-size: 0.88rem; display: none;
+    }
+    .leader-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 6px; border-bottom: 1px solid #e2e8f0; gap: 10px;
+    }
+    .leader-item:last-child { border-bottom: none; }
+    .leader-info { display: flex; align-items: center; gap: 12px; }
+    .leader-dp {
+      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #e2e8f0; flex-shrink: 0;
+    }
+    .leader-avatar-txt {
+      width: 52px; height: 52px; border-radius: 50%; background: var(--primary);
+      color: #fbbf24; font-weight: 700; display: flex; align-items: center;
+      justify-content: center; border: 2px solid var(--accent); flex-shrink: 0;
+    }
+    .role-tag {
+      background: #eff6ff; color: var(--primary); padding: 4px 10px;
+      border-radius: 99px; font-size: 0.74rem; font-weight: 700; white-space: nowrap;
     }
     input, textarea {
       width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #cbd5e1;
@@ -48,15 +84,17 @@
       border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
     }
     button.btn-accent { background: var(--accent); }
-    button.btn-sm { width: auto; padding: 7px 14px; font-size: 0.85rem; }
+    button.btn-sm { width: auto; padding: 6px 12px; font-size: 0.8rem; }
     .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
     .badge-pending { background: #fef3c7; color: #b45309; }
     .badge-verified { background: #dcfce7; color: #15803d; }
     .id-card {
       background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff;
-      border-radius: 14px; padding: 18px;
+      border-radius: 14px; padding: 18px; border: 1.5px solid #fbbf24;
     }
-    .id-card h3 { color: #fbbf24; font-size: 1rem; margin-bottom: 4px; }
+    .id-head { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px; }
+    .id-head img { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid #fbbf24; background: #fff; }
+    .id-card h3 { color: #fbbf24; font-size: 0.98rem; }
     .id-grid { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
     .qr-box { background: #fff; padding: 6px; border-radius: 8px; }
     nav.bottom-nav {
@@ -77,9 +115,12 @@
 <body>
 
 <header>
-  <div>
-    <h1 id="appTitle">कोल एकता समाज (KES)</h1>
-    <p id="appSub">संगठन • शिक्षा • रोजगार • सम्मान</p>
+  <div class="brand-wrap">
+    <img src="kes-logo.jpg" alt="KES Logo" class="site-logo" />
+    <div>
+      <h1 id="appTitle">कोल एकता समाज (KES)</h1>
+      <p id="appSub">संगठन • शिक्षा • रोजगार • सम्मान</p>
+    </div>
   </div>
   <button type="button" class="lang-btn" id="langBtn">English</button>
 </header>
@@ -90,18 +131,39 @@
   <div id="sec-home" class="section active">
     <div class="card">
       <h2 id="aboutTitle">समाज का परिचय एवं उद्देश्य</h2>
-      <p id="aboutText">कोल एकता समाज (KES) समाज को संगठित करने, शिक्षा और रोजगार के अवसर बढ़ाने तथा पारदर्शी डिजिटल सदस्यता के माध्यम से हर परिवार को सशक्त बनाने के लिए समर्पित है।</p>
+      <p id="aboutText">कोल एकता समाज (KES) समाज को संगठित करने, शिक्षा और रोजगार के अवसर बढ़ाने तथा पारदर्शी डिजिटल सदस्यता के माध्यम से हर परिवार को सशक्त बनाने के लिए समर्पित है। (विस्तार देखने के लिए नीचे किसी भी स्तंभ पर टैप करें):</p>
       <div class="pillars">
-        <div class="pillar-box">🤝 सामाजिक एकता</div>
-        <div class="pillar-box">📚 शिक्षा एवं युवा</div>
-        <div class="pillar-box">💼 रोजगार एवं कौशल</div>
-        <div class="pillar-box">👩‍👧‍👦 महिला सशक्तिकरण</div>
+        <div class="pillar-box" data-p="unity">🤝 सामाजिक एकता</div>
+        <div class="pillar-box" data-p="edu">📚 शिक्षा एवं युवा</div>
+        <div class="pillar-box" data-p="job">💼 रोजगार एवं कौशल</div>
+        <div class="pillar-box" data-p="women">👩‍👧‍👦 महिला सशक्तिकरण</div>
+      </div>
+      <div id="pillarDetailBox" class="pillar-detail"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="leaderTitle">🏛️ संगठन नेतृत्व एवं मुख्य पदाधिकारी</h2>
+      <div id="leaderList">
+        <div class="leader-item">
+          <div class="leader-info">
+            <img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" />
+            <div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
+          </div>
+          <span class="role-tag">Founder (संस्थापक)</span>
+        </div>
+        <div class="leader-item">
+          <div class="leader-info">
+            <img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" />
+            <div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
+          </div>
+          <span class="role-tag">CEO</span>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <h2 id="noticeTitle">📢 आधिकारिक सूचना केंद्र</h2>
-      <div id="noticeList"><p style="color:var(--muted);">आधिकारिक सूचनाएं शीघ्र उपलब्ध होंगी।</p></div>
+      <div id="noticeList"><p style="color:var(--muted);">आधिकारिक सूचनाएं लोड हो रही हैं...</p></div>
     </div>
 
     <div class="card">
@@ -136,8 +198,13 @@
         <p id="welcomeUser" style="margin-bottom:10px;"></p>
         <div id="digitalCardBox" style="display:none;">
           <div class="id-card">
-            <h3>कोल एकता समाज (KES) — डिजिटल पहचान पत्र</h3>
-            <p style="font-size:0.8rem; opacity:0.85;">आधिकारिक सत्यापित सदस्य</p>
+            <div class="id-head">
+              <img src="kes-logo.jpg" alt="KES Logo" />
+              <div>
+                <h3>कोल एकता समाज (KES)</h3>
+                <p style="font-size:0.75rem; opacity:0.9;">आधिकारिक सत्यापित डिजिटल पहचान पत्र</p>
+              </div>
+            </div>
             <div class="id-grid">
               <div>
                 <p><strong id="cardName"></strong></p>
@@ -157,13 +224,20 @@
 
   <div id="sec-admin" class="section">
     <div class="card">
-      <h2>🛡️ पदाधिकारी / एडमिन पैनल</h2>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">लंबित (Pending) सदस्यता आवेदनों की जांच और सत्यापन:</p>
+      <h2>🛡️ लंबित (Pending) सदस्यता सत्यापन</h2>
       <div id="pendingList">केवल अधिकृत पदाधिकारी ही आवेदन देख सकते हैं।</div>
     </div>
 
     <div class="card">
-      <h2>नई आधिकारिक सूचना जारी करें</h2>
+      <h2>🏛️ पदाधिकारी / मुख्य सदस्य जोड़ें</h2>
+      <input type="text" id="leaderNameInput" placeholder="पदाधिकारी / सदस्य का पूरा नाम" />
+      <input type="text" id="leaderRoleInput" placeholder="पद (जैसे: अध्यक्ष, सचिव, कोषाध्यक्ष, सदस्य)" />
+      <input type="text" id="leaderAreaInput" placeholder="क्षेत्र / जिला (वैकल्पिक)" />
+      <button type="button" class="btn btn-accent" id="addLeaderBtn">नेतृत्व सूची में जोड़ें</button>
+    </div>
+
+    <div class="card">
+      <h2>📢 नई आधिकारिक सूचना जारी करें</h2>
       <input type="text" id="newNoticeTitle" placeholder="सूचना का शीर्षक" />
       <textarea id="newNoticeBody" rows="3" placeholder="सूचना का विवरण लिखें..."></textarea>
       <button type="button" class="btn" id="pubNoticeBtn">सूचना प्रकाशित करें</button>
@@ -179,6 +253,13 @@
 
 <script>
   var currentLang = 'hi';
+  var pillarTexts = {
+    unity: "🤝 <b>सामाजिक एकता:</b> गाँव, प्रखंड और जिला स्तर पर समाज के परिवारों को एक मंच पर लाना, आपसी भाईचारा बढ़ाना और सामाजिक विवादों का शांतिपूर्ण समाधान करना।",
+    edu: "📚 <b>शिक्षा एवं युवा:</b> छात्रों के लिए करियर मार्गदर्शन, छात्रवृत्ति योजनाओं की जानकारी, प्रतियोगी परीक्षाओं की तैयारी में सहयोग और युवा नेतृत्व तैयार करना।",
+    job: "💼 <b>रोजगार एवं कौशल:</b> युवाओं को कौशल प्रशिक्षण (Skill Training), सरकारी व निजी नौकरी के अवसरों की सूचना और स्वरोजगार योजनाओं से जोड़ना।",
+    women: "👩‍👧‍👦 <b>महिला सशक्तिकरण:</b> महिलाओं को स्वयं सहायता समूहों (SHG), शिक्षा, स्वास्थ्य जागरूकता और संगठन के निर्णय लेने में बराबर की भागीदारी देना।"
+  };
+
   function showMsg(text) {
     var el = document.getElementById('statusMsg');
     el.textContent = text;
@@ -186,6 +267,16 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(function() { el.classList.remove('show'); }, 6000);
   }
+
+  document.querySelectorAll('.pillar-box').forEach(function(box) {
+    box.addEventListener('click', function() {
+      document.querySelectorAll('.pillar-box').forEach(function(b) { b.classList.remove('active-pillar'); });
+      box.classList.add('active-pillar');
+      var detail = document.getElementById('pillarDetailBox');
+      detail.innerHTML = pillarTexts[box.getAttribute('data-p')];
+      detail.style.display = 'block';
+    });
+  });
 
   document.querySelectorAll('.bottom-nav button').forEach(function(btn) {
     btn.addEventListener('click', function() {
@@ -202,9 +293,7 @@
     document.getElementById('appTitle').textContent = currentLang === 'hi' ? 'कोल एकता समाज (KES)' : 'Kol Ekta Samaj (KES)';
     document.getElementById('appSub').textContent = currentLang === 'hi' ? 'संगठन • शिक्षा • रोजगार • सम्मान' : 'Unity • Education • Employment • Dignity';
     document.getElementById('aboutTitle').textContent = currentLang === 'hi' ? 'समाज का परिचय एवं उद्देश्य' : 'About & Mission';
-    document.getElementById('aboutText').textContent = currentLang === 'hi'
-      ? 'कोल एकता समाज (KES) समाज को संगठित करने, शिक्षा और रोजगार के अवसर बढ़ाने तथा पारदर्शी डिजिटल सदस्यता के माध्यम से हर परिवार को सशक्त बनाने के लिए समर्पित है।'
-      : 'Kol Ekta Samaj (KES) is dedicated to uniting the community, expanding education and employment opportunities, and empowering families through transparent digital membership.';
+    document.getElementById('leaderTitle').textContent = currentLang === 'hi' ? '🏛️ संगठन नेतृत्व एवं मुख्य पदाधिकारी' : '🏛️ Leadership & Key Office-Bearers';
     document.getElementById('noticeTitle').textContent = currentLang === 'hi' ? '📢 आधिकारिक सूचना केंद्र' : '📢 Official Notification Centre';
   });
 
@@ -236,6 +325,20 @@
     var auth = firebase.auth();
     var db = firebase.firestore();
 
+    function loadLeaders() {
+      var box = document.getElementById('leaderList');
+      db.collection("office_bearers").orderBy("createdAt", "asc").get().then(function(snap) {
+        var html = '<div class="leader-item"><div class="leader-info"><img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" /><div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div></div><span class="role-tag">Founder (संस्थापक)</span></div>' +
+                   '<div class="leader-item"><div class="leader-info"><img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" /><div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div></div><span class="role-tag">CEO</span></div>';
+        snap.forEach(function(d) {
+          var l = d.data();
+          var ini = l.name ? l.name.charAt(0).toUpperCase() : 'K';
+          html += '<div class="leader-item"><div class="leader-info"><div class="leader-avatar-txt">' + ini + '</div><div><strong>' + l.name + '</strong><br><small style="color:var(--muted);">' + (l.area || 'केंद्रीय इकाई') + '</small></div></div><span class="role-tag">' + l.role + '</span></div>';
+        });
+        box.innerHTML = html;
+      }).catch(function() {});
+    }
+
     function loadNotices() {
       var list = document.getElementById('noticeList');
       db.collection("notifications").orderBy("createdAt", "desc").get().then(function(snap) {
@@ -253,6 +356,24 @@
       });
     }
 
+    document.getElementById('addLeaderBtn').addEventListener('click', function() {
+      var name = document.getElementById('leaderNameInput').value.trim();
+      var role = document.getElementById('leaderRoleInput').value.trim();
+      var area = document.getElementById('leaderAreaInput').value.trim();
+      if (!name || !role) return showMsg("कृपया नाम और पद दोनों लिखें।");
+      db.collection("office_bearers").add({
+        name: name, role: role, area: area, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function() {
+        document.getElementById('leaderNameInput').value = "";
+        document.getElementById('leaderRoleInput').value = "";
+        document.getElementById('leaderAreaInput').value = "";
+        showMsg("पदाधिकारी / सदस्य सफलतापूर्वक जोड़ दिया गया!");
+        loadLeaders();
+      }).catch(function() {
+        showMsg("केवल Founder / CEO ही पदाधिकारी जोड़ सकते हैं।");
+      });
+    });
+
     document.getElementById('regBtn').addEventListener('click', function() {
       var name = document.getElementById('regName').value.trim();
       var district = document.getElementById('regDistrict').value.trim();
@@ -266,114 +387,6 @@
       auth.createUserWithEmailAndPassword(email, pass).then(function(cred) {
         return db.collection("users").doc(cred.user.uid).set({
           name: name, district: district, phone: phone, email: email,
-          role: "member",
-          status: "pending",
+          role: "member", status: "pending",
           memberId: "KES-" + Math.floor(100000 + Math.random() * 900000),
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      }).then(function() {
-        showMsg("पंजीकरण सफल! आपका आवेदन सत्यापन (Pending) के लिए भेज दिया गया है।");
-      }).catch(function(err) {
-        showMsg("त्रुटि: " + err.message);
-      });
-    });
-
-    document.getElementById('loginBtn').addEventListener('click', function() {
-      var email = document.getElementById('loginEmail').value.trim();
-      var pass = document.getElementById('loginPass').value;
-      auth.signInWithEmailAndPassword(email, pass).then(function() {
-        showMsg("लॉगिन सफल!");
-      }).catch(function() {
-        showMsg("लॉगिन विफल: ईमेल या पासवर्ड जांचें।");
-      });
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', function() {
-      auth.signOut().then(function() { showMsg("आप लॉग आउट हो चुके हैं।"); });
-    });
-
-    window.verifyUser = function(uid, memberId, name, district) {
-      db.collection("users").doc(uid).update({ status: "verified" }).then(function() {
-        return db.collection("public_verifications").doc(memberId).set({
-          name: name, district: district, memberId: memberId, status: "verified"
-        });
-      }).then(function() {
-        showMsg("सदस्य को सफलतापूर्वक Verified कर दिया गया है!");
-        loadPendingUsers();
-      }).catch(function(err) {
-        showMsg("अनुमति नहीं है: " + err.message);
-      });
-    };
-
-    function loadPendingUsers() {
-      var box = document.getElementById('pendingList');
-      db.collection("users").where("status", "==", "pending").get().then(function(snap) {
-        if (snap.empty) {
-          box.innerHTML = "<p>कोई भी आवेदन लंबित (Pending) नहीं है।</p>";
-          return;
-        }
-        box.innerHTML = "";
-        snap.forEach(function(d) {
-          var u = d.data();
-          box.innerHTML += '<div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px;"><strong>' + u.name + '</strong> (' + u.district + ')<br/><small>ID: ' + u.memberId + ' | फ़ोन: ' + (u.phone || '-') + '</small><br/><button type="button" class="btn btn-sm" style="margin-top:6px; background:#15803d;" onclick="verifyUser(\'' + d.id + '\',\'' + u.memberId + '\',\'' + u.name + '\',\'' + u.district + '\')">✓ Verify करें</button></div>';
-        });
-      }).catch(function() {
-        box.innerHTML = "<p>एडमिन अधिकार आवश्यक हैं।</p>";
-      });
-    }
-
-    document.getElementById('pubNoticeBtn').addEventListener('click', function() {
-      var title = document.getElementById('newNoticeTitle').value.trim();
-      var body = document.getElementById('newNoticeBody').value.trim();
-      if (!title || !body) return showMsg("शीर्षक और विवरण दोनों लिखें।");
-      db.collection("notifications").add({
-        title: title, body: body, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      }).then(function() {
-        document.getElementById('newNoticeTitle').value = "";
-        document.getElementById('newNoticeBody').value = "";
-        showMsg("सूचना सफलतापूर्वक प्रकाशित हो गई!");
-        loadNotices();
-      }).catch(function() {
-        showMsg("सूचना प्रकाशित करने की अनुमति नहीं है।");
-      });
-    });
-
-    auth.onAuthStateChanged(function(user) {
-      if (!user) {
-        document.getElementById('authForms').style.display = 'block';
-        document.getElementById('memberDashboard').style.display = 'none';
-        return;
-      }
-      document.getElementById('authForms').style.display = 'none';
-      document.getElementById('memberDashboard').style.display = 'block';
-      db.collection("users").doc(user.uid).get().then(function(snap) {
-        if (snap.exists) {
-          var data = snap.data();
-          document.getElementById('welcomeUser').textContent = "नमस्ते, " + data.name + " (" + data.district + ")";
-          var badge = document.getElementById('userStatusBadge');
-          if (data.status === 'verified') {
-            badge.textContent = "Verified ✓";
-            badge.className = "badge badge-verified";
-            document.getElementById('digitalCardBox').style.display = 'block';
-            document.getElementById('cardName').textContent = data.name;
-            document.getElementById('cardDistrict').textContent = data.district;
-            document.getElementById('cardId').textContent = data.memberId;
-            var verifyUrl = encodeURIComponent("https://kolektasamaj" + ".github.io/kol-ekta-samaj/?verify=" + data.memberId);
-            document.getElementById('cardQr').src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=150x150&data=" + verifyUrl;
-          } else {
-            badge.textContent = "Pending (सत्यापन लंबित)";
-            badge.className = "badge badge-pending";
-            document.getElementById('digitalCardBox').style.display = 'none';
-          }
-          if (data.role === 'founder' || data.role === 'office_bearer') {
-            loadPendingUsers();
-          }
-        }
-      });
-    });
-
-    loadNotices();
-  }
-</script>
-</body>
-</html>
+          createdAt: firebase.firestore.FieldValue.serv                  
