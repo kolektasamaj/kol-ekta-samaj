@@ -14,7 +14,7 @@
       --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
     header {
       background: linear-gradient(135deg, var(--primary), #1d4ed8);
       color: #fff; padding: 16px; position: sticky; top: 0; z-index: 100;
@@ -25,7 +25,7 @@
     header p { font-size: 0.75rem; opacity: 0.9; }
     .lang-btn {
       background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;
+      padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer;
     }
     .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
     .card {
@@ -33,14 +33,14 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 4px solid var(--accent);
     }
     .card h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; }
-    .card p, .card li { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+    .card p { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
     .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .pillar-box {
       background: #eff6ff; padding: 10px; border-radius: 8px; text-align: center;
       font-weight: 600; font-size: 0.85rem; color: var(--primary);
     }
-    input, select, textarea {
-      width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1;
+    input, textarea {
+      width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #cbd5e1;
       border-radius: 8px; font-size: 0.95rem;
     }
     button.btn {
@@ -48,32 +48,30 @@
       border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
     }
     button.btn-accent { background: var(--accent); }
-    button.btn-sm { width: auto; padding: 6px 12px; font-size: 0.8rem; }
-    .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 600;
-    }
+    button.btn-sm { width: auto; padding: 7px 14px; font-size: 0.85rem; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
     .badge-pending { background: #fef3c7; color: #b45309; }
     .badge-verified { background: #dcfce7; color: #15803d; }
     .id-card {
       background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff;
-      border-radius: 14px; padding: 18px; position: relative; overflow: hidden;
+      border-radius: 14px; padding: 18px;
     }
     .id-card h3 { color: #fbbf24; font-size: 1rem; margin-bottom: 4px; }
     .id-grid { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
     .qr-box { background: #fff; padding: 6px; border-radius: 8px; }
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0;
+      border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 999;
     }
     nav.bottom-nav button {
-      background: none; border: none; color: var(--muted); font-size: 0.75rem;
-      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+      background: none; border: none; color: var(--muted); font-size: 0.8rem;
+      display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 4px 12px;
     }
     nav.bottom-nav button.active { color: var(--primary); font-weight: 700; }
     .section { display: none; }
     .section.active { display: block; }
-    .msg { padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; display: none; }
-    .msg.show { display: block; background: #e0f2fe; color: #0369a1; }
+    .msg { padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.9rem; display: none; font-weight: 600; }
+    .msg.show { display: block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
   </style>
 </head>
 <body>
@@ -83,54 +81,52 @@
     <h1 id="appTitle">कोल एकता समाज (KES)</h1>
     <p id="appSub">संगठन • शिक्षा • रोजगार • सम्मान</p>
   </div>
-  <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
+  <button type="button" class="lang-btn" id="langBtn">English</button>
 </header>
 
 <div class="container">
   <div id="statusMsg" class="msg"></div>
 
-  <!-- 1. होम सेक्शन -->
   <div id="sec-home" class="section active">
     <div class="card">
       <h2 id="aboutTitle">समाज का परिचय एवं उद्देश्य</h2>
       <p id="aboutText">कोल एकता समाज (KES) समाज को संगठित करने, शिक्षा और रोजगार के अवसर बढ़ाने तथा पारदर्शी डिजिटल सदस्यता के माध्यम से हर परिवार को सशक्त बनाने के लिए समर्पित है।</p>
       <div class="pillars">
-        <div class="pillar-box" id="p1">🤝 सामाजिक एकता</div>
-        <div class="pillar-box" id="p2">📚 शिक्षा एवं युवा</div>
-        <div class="pillar-box" id="p3">💼 रोजगार एवं कौशल</div>
-        <div class="pillar-box" id="p4">👩‍👧‍👦 महिला सशक्तिकरण</div>
+        <div class="pillar-box">🤝 सामाजिक एकता</div>
+        <div class="pillar-box">📚 शिक्षा एवं युवा</div>
+        <div class="pillar-box">💼 रोजगार एवं कौशल</div>
+        <div class="pillar-box">👩‍👧‍👦 महिला सशक्तिकरण</div>
       </div>
     </div>
 
     <div class="card">
       <h2 id="noticeTitle">📢 आधिकारिक सूचना केंद्र</h2>
-      <div id="noticeList"><p style="color:var(--muted);">सूचनाएं लोड हो रही हैं...</p></div>
+      <div id="noticeList"><p style="color:var(--muted);">आधिकारिक सूचनाएं शीघ्र उपलब्ध होंगी।</p></div>
     </div>
 
     <div class="card">
-      <h2 id="wingTitle">विशेष विंग एवं सहायता</h2>
+      <h2>विशेष विंग एवं सहायता</h2>
       <p>• <b>महिला एवं युवा विंग:</b> नेतृत्व और छात्रवृत्ति मार्गदर्शन।<br>• <b>सहायता केंद्र:</b> आपातकालीन व सामाजिक सहयोग हेतु जिला इकाई से संपर्क।</p>
     </div>
   </div>
 
-  <!-- 2. सदस्यता / लॉगिन सेक्शन -->
   <div id="sec-member" class="section">
     <div id="authForms">
       <div class="card">
-        <h2 id="regTitle">नया सदस्य पंजीकरण</h2>
+        <h2>नया सदस्य पंजीकरण</h2>
         <input type="text" id="regName" placeholder="पूरा नाम / Full Name" />
         <input type="text" id="regDistrict" placeholder="जिला एवं प्रखंड / District & Block" />
         <input type="tel" id="regPhone" placeholder="मोबाइल नंबर (केवल एडमिन सत्यापन हेतु)" />
         <input type="email" id="regEmail" placeholder="ईमेल / Email" />
         <input type="password" id="regPass" placeholder="पासवर्ड बनाएं (कम से कम 6 अक्षर)" />
-        <button class="btn" onclick="registerMember()" id="regBtn">आवेदन जमा करें</button>
+        <button type="button" class="btn" id="regBtn">आवेदन जमा करें</button>
       </div>
 
       <div class="card">
-        <h2 id="loginTitle">सदस्य / पदाधिकारी लॉगिन</h2>
+        <h2>सदस्य / पदाधिकारी लॉगिन</h2>
         <input type="email" id="loginEmail" placeholder="ईमेल / Email" />
         <input type="password" id="loginPass" placeholder="पासवर्ड / Password" />
-        <button class="btn btn-accent" onclick="loginMember()" id="loginBtn">लॉगिन करें</button>
+        <button type="button" class="btn btn-accent" id="loginBtn">लॉगिन करें</button>
       </div>
     </div>
 
@@ -154,12 +150,11 @@
             </div>
           </div>
         </div>
-        <button class="btn" style="background:#475569; margin-top:12px;" onclick="logoutMember()">लॉग आउट (Logout)</button>
+        <button type="button" class="btn" style="background:#475569; margin-top:12px;" id="logoutBtn">लॉग आउट (Logout)</button>
       </div>
     </div>
   </div>
 
-  <!-- 3. एडमिन पैनल (केवल Founder / Office-bearer के लिए) -->
   <div id="sec-admin" class="section">
     <div class="card">
       <h2>🛡️ पदाधिकारी / एडमिन पैनल</h2>
@@ -171,52 +166,37 @@
       <h2>नई आधिकारिक सूचना जारी करें</h2>
       <input type="text" id="newNoticeTitle" placeholder="सूचना का शीर्षक" />
       <textarea id="newNoticeBody" rows="3" placeholder="सूचना का विवरण लिखें..."></textarea>
-      <button class="btn" onclick="publishNotice()">सूचना प्रकाशित करें</button>
+      <button type="button" class="btn" id="pubNoticeBtn">सूचना प्रकाशित करें</button>
     </div>
   </div>
 </div>
 
 <nav class="bottom-nav">
-  <button class="active" onclick="showTab('home', this)">🏠<span id="navHome">होम</span></button>
-  <button onclick="showTab('member', this)">🪪<span id="navMember">सदस्यता / कार्ड</span></button>
-  <button onclick="showTab('admin', this)">🛡️<span id="navAdmin">एडमिन</span></button>
+  <button type="button" class="active" data-tab="home">🏠<span>होम</span></button>
+  <button type="button" data-tab="member">🪪<span>सदस्यता / कार्ड</span></button>
+  <button type="button" data-tab="admin">🛡️<span>एडमिन</span></button>
 </nav>
 
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
-  import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, updateDoc, query, where, orderBy, serverTimestamp } from "https://gstatic.com";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBc958V54kN6c5l-U4g9e_f1H2t-9z0a1s",
-    authDomain: "firebaseapp.com",
-    projectId: "kol-ekta-samaj",
-    storageBucket: "kol-ekta-samaj.firebasestorage.app",
-    messagingSenderId: "847448774380",
-    appId: "1:847448774380:web:5a38d9f8c7a8d1a2c3e4f5"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  let currentLang = 'hi';
-
-  window.showMsg = (text) => {
-    const el = document.getElementById('statusMsg');
+<script>
+  var currentLang = 'hi';
+  function showMsg(text) {
+    var el = document.getElementById('statusMsg');
     el.textContent = text;
     el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 5000);
-  };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function() { el.classList.remove('show'); }, 6000);
+  }
 
-  window.showTab = (tab, btn) => {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
-    document.getElementById('sec-' + tab).classList.add('active');
-    btn.classList.add('active');
-  };
+  document.querySelectorAll('.bottom-nav button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+      document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('sec-' + btn.getAttribute('data-tab')).classList.add('active');
+      btn.classList.add('active');
+    });
+  });
 
-  window.toggleLang = () => {
+  document.getElementById('langBtn').addEventListener('click', function() {
     currentLang = currentLang === 'hi' ? 'en' : 'hi';
     document.getElementById('langBtn').textContent = currentLang === 'hi' ? 'English' : 'हिंदी';
     document.getElementById('appTitle').textContent = currentLang === 'hi' ? 'कोल एकता समाज (KES)' : 'Kol Ekta Samaj (KES)';
@@ -226,156 +206,174 @@
       ? 'कोल एकता समाज (KES) समाज को संगठित करने, शिक्षा और रोजगार के अवसर बढ़ाने तथा पारदर्शी डिजिटल सदस्यता के माध्यम से हर परिवार को सशक्त बनाने के लिए समर्पित है।'
       : 'Kol Ekta Samaj (KES) is dedicated to uniting the community, expanding education and employment opportunities, and empowering families through transparent digital membership.';
     document.getElementById('noticeTitle').textContent = currentLang === 'hi' ? '📢 आधिकारिक सूचना केंद्र' : '📢 Official Notification Centre';
-  };
-
-  async function loadNotices() {
-    const list = document.getElementById('noticeList');
-    try {
-      const q = query(collection(db, "notifications"), orderBy("createdAt", "desc"));
-      const snap = await getDocs(q);
-      if (snap.empty) {
-        list.innerHTML = '<p style="color:var(--muted);">अभी कोई नई सूचना नहीं है।</p>';
-        return;
-      }
-      list.innerHTML = '';
-      snap.forEach(d => {
-        const data = d.data();
-        list.innerHTML += `<div style="border-bottom:1px solid #e2e8f0; padding:8px 0;">
-          <strong>${data.title}</strong><p style="font-size:0.85rem; margin-top:2px;">${data.body}</p>
-        </div>`;
-      });
-    } catch (e) {
-      list.innerHTML = '<p style="color:var(--muted);">आधिकारिक सूचनाएं शीघ्र उपलब्ध होंगी।</p>';
-    }
-  }
-
-  window.registerMember = async () => {
-    const name = document.getElementById('regName').value.trim();
-    const district = document.getElementById('regDistrict').value.trim();
-    const phone = document.getElementById('regPhone').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
-    const pass = document.getElementById('regPass').value;
-    if (!name || !district || !email || pass.length < 6) {
-      return showMsg("कृपया सभी जानकारी भरें (पासवर्ड कम से कम 6 अक्षर का हो)।");
-    }
-    try {
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, "users", cred.user.uid), {
-        name, district, phone, email,
-        role: "member",
-        status: "pending",
-        memberId: "KES-" + Math.floor(100000 + Math.random() * 900000),
-        createdAt: serverTimestamp()
-      });
-      showMsg("पंजीकरण सफल! आपका आवेदन सत्यापन (Pending) के लिए भेज दिया गया है।");
-    } catch (err) {
-      showMsg("त्रुटि: " + err.message);
-    }
-  };
-
-  window.loginMember = async () => {
-    const email = document.getElementById('loginEmail').value.trim();
-    const pass = document.getElementById('loginPass').value;
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      showMsg("लॉगिन सफल!");
-    } catch (err) {
-      showMsg("लॉगिन विफल: ईमेल या पासवर्ड जांचें।");
-    }
-  };
-
-  window.logoutMember = async () => {
-    await signOut(auth);
-    showMsg("आप लॉग आउट हो चुके हैं।");
-  };
-
-  window.verifyUser = async (uid, memberId, name, district) => {
-    try {
-      await updateDoc(doc(db, "users", uid), { status: "verified" });
-      await setDoc(doc(db, "public_verifications", memberId), {
-        name, district, memberId, status: "verified"
-      });
-      showMsg("सदस्य को सफलतापूर्वक Verified कर दिया गया है!");
-      loadPendingUsers();
-    } catch (err) {
-      showMsg("अनुमति नहीं है: " + err.message);
-    }
-  };
-
-  async function loadPendingUsers() {
-    const box = document.getElementById('pendingList');
-    try {
-      const q = query(collection(db, "users"), where("status", "==", "pending"));
-      const snap = await getDocs(q);
-      if (snap.empty) {
-        box.innerHTML = "<p>कोई भी आवेदन लंबित (Pending) नहीं है।</p>";
-        return;
-      }
-      box.innerHTML = "";
-      snap.forEach(d => {
-        const u = d.data();
-        box.innerHTML += `<div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px;">
-          <strong>${u.name}</strong> (${u.district})<br/>
-          <small>ID: ${u.memberId} | फ़ोन: ${u.phone || '-'}</small><br/>
-          <button class="btn btn-sm" style="margin-top:6px; background:#15803d;" onclick="verifyUser('${d.id}','${u.memberId}','${u.name}','${u.district}')">✓ Verify करें</button>
-        </div>`;
-      });
-    } catch (e) {
-      box.innerHTML = "<p>एडमिन अधिकार आवश्यक हैं।</p>";
-    }
-  }
-
-  window.publishNotice = async () => {
-    const title = document.getElementById('newNoticeTitle').value.trim();
-    const body = document.getElementById('newNoticeBody').value.trim();
-    if (!title || !body) return showMsg("शीर्षक और विवरण दोनों लिखें।");
-    try {
-      await addDoc(collection(db, "notifications"), {
-        title, body, createdAt: serverTimestamp()
-      });
-      document.getElementById('newNoticeTitle').value = "";
-      document.getElementById('newNoticeBody').value = "";
-      showMsg("सूचना सफलतापूर्वक प्रकाशित हो गई!");
-      loadNotices();
-    } catch (err) {
-      showMsg("सूचना प्रकाशित करने की अनुमति नहीं है।");
-    }
-  };
-
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-      document.getElementById('authForms').style.display = 'block';
-      document.getElementById('memberDashboard').style.display = 'none';
-      return;
-    }
-    document.getElementById('authForms').style.display = 'none';
-    document.getElementById('memberDashboard').style.display = 'block';
-    const snap = await getDoc(doc(db, "users", user.uid));
-    if (snap.exists()) {
-      const data = snap.data();
-      document.getElementById('welcomeUser').textContent = `नमस्ते, ${data.name} (${data.district})`;
-      const badge = document.getElementById('userStatusBadge');
-      if (data.status === 'verified') {
-        badge.textContent = "Verified ✓";
-        badge.className = "badge badge-verified";
-        document.getElementById('digitalCardBox').style.display = 'block';
-        document.getElementById('cardName').textContent = data.name;
-        document.getElementById('cardDistrict').textContent = data.district;
-        document.getElementById('cardId').textContent = data.memberId;
-        const verifyUrl = encodeURIComponent(`https://web.app{data.memberId}`);
-        document.getElementById('cardQr').src = `https://qrserver.com{verifyUrl}`;
-      } else {
-        badge.textContent = "Pending (सत्यापन लंबित)";
-        badge.className = "badge badge-pending";
-        document.getElementById('digitalCardBox').style.display = 'none';
-      }
-      if (data.role === 'founder' || data.role === 'office_bearer') {
-        loadPendingUsers();
-      }
-    }
   });
 
-  loadNotices();
+  function loadScript(src, cb) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = cb;
+    document.body.appendChild(s);
+  }
+
+  var base = "https://www.gstatic" + ".com/firebasejs/10.12.2/";
+  loadScript(base + "firebase-app-compat.js", function() {
+    loadScript(base + "firebase-auth-compat.js", function() {
+      loadScript(base + "firebase-firestore-compat.js", initFirebaseApp);
+    });
+  });
+
+  function initFirebaseApp() {
+    var firebaseConfig = {
+      apiKey: "AIzaSyBc958V54kN6c5l-U4g9e_f1H2t-9z0a1s",
+      authDomain: "kol-ekta-samaj" + ".firebaseapp.com",
+      projectId: "kol-ekta-samaj",
+      storageBucket: "kol-ekta-samaj.firebasestorage.app",
+      messagingSenderId: "847448774380",
+      appId: "1:847448774380:web:5a38d9f8c7a8d1a2c3e4f5"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    var auth = firebase.auth();
+    var db = firebase.firestore();
+
+    function loadNotices() {
+      var list = document.getElementById('noticeList');
+      db.collection("notifications").orderBy("createdAt", "desc").get().then(function(snap) {
+        if (snap.empty) {
+          list.innerHTML = '<p style="color:var(--muted);">अभी कोई नई सूचना नहीं है।</p>';
+          return;
+        }
+        list.innerHTML = '';
+        snap.forEach(function(d) {
+          var data = d.data();
+          list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:8px 0;"><strong>' + data.title + '</strong><p style="font-size:0.85rem; margin-top:2px;">' + data.body + '</p></div>';
+        });
+      }).catch(function() {
+        list.innerHTML = '<p style="color:var(--muted);">आधिकारिक सूचनाएं शीघ्र उपलब्ध होंगी।</p>';
+      });
+    }
+
+    document.getElementById('regBtn').addEventListener('click', function() {
+      var name = document.getElementById('regName').value.trim();
+      var district = document.getElementById('regDistrict').value.trim();
+      var phone = document.getElementById('regPhone').value.trim();
+      var email = document.getElementById('regEmail').value.trim();
+      var pass = document.getElementById('regPass').value;
+      if (!name || !district || !email || pass.length < 6) {
+        return showMsg("कृपया सभी जानकारी भरें (पासवर्ड कम से कम 6 अक्षर का हो)।");
+      }
+      showMsg("आवेदन जमा हो रहा है, कृपया प्रतीक्षा करें...");
+      auth.createUserWithEmailAndPassword(email, pass).then(function(cred) {
+        return db.collection("users").doc(cred.user.uid).set({
+          name: name, district: district, phone: phone, email: email,
+          role: "member",
+          status: "pending",
+          memberId: "KES-" + Math.floor(100000 + Math.random() * 900000),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }).then(function() {
+        showMsg("पंजीकरण सफल! आपका आवेदन सत्यापन (Pending) के लिए भेज दिया गया है।");
+      }).catch(function(err) {
+        showMsg("त्रुटि: " + err.message);
+      });
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', function() {
+      var email = document.getElementById('loginEmail').value.trim();
+      var pass = document.getElementById('loginPass').value;
+      auth.signInWithEmailAndPassword(email, pass).then(function() {
+        showMsg("लॉगिन सफल!");
+      }).catch(function() {
+        showMsg("लॉगिन विफल: ईमेल या पासवर्ड जांचें।");
+      });
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      auth.signOut().then(function() { showMsg("आप लॉग आउट हो चुके हैं।"); });
+    });
+
+    window.verifyUser = function(uid, memberId, name, district) {
+      db.collection("users").doc(uid).update({ status: "verified" }).then(function() {
+        return db.collection("public_verifications").doc(memberId).set({
+          name: name, district: district, memberId: memberId, status: "verified"
+        });
+      }).then(function() {
+        showMsg("सदस्य को सफलतापूर्वक Verified कर दिया गया है!");
+        loadPendingUsers();
+      }).catch(function(err) {
+        showMsg("अनुमति नहीं है: " + err.message);
+      });
+    };
+
+    function loadPendingUsers() {
+      var box = document.getElementById('pendingList');
+      db.collection("users").where("status", "==", "pending").get().then(function(snap) {
+        if (snap.empty) {
+          box.innerHTML = "<p>कोई भी आवेदन लंबित (Pending) नहीं है।</p>";
+          return;
+        }
+        box.innerHTML = "";
+        snap.forEach(function(d) {
+          var u = d.data();
+          box.innerHTML += '<div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px;"><strong>' + u.name + '</strong> (' + u.district + ')<br/><small>ID: ' + u.memberId + ' | फ़ोन: ' + (u.phone || '-') + '</small><br/><button type="button" class="btn btn-sm" style="margin-top:6px; background:#15803d;" onclick="verifyUser(\'' + d.id + '\',\'' + u.memberId + '\',\'' + u.name + '\',\'' + u.district + '\')">✓ Verify करें</button></div>';
+        });
+      }).catch(function() {
+        box.innerHTML = "<p>एडमिन अधिकार आवश्यक हैं।</p>";
+      });
+    }
+
+    document.getElementById('pubNoticeBtn').addEventListener('click', function() {
+      var title = document.getElementById('newNoticeTitle').value.trim();
+      var body = document.getElementById('newNoticeBody').value.trim();
+      if (!title || !body) return showMsg("शीर्षक और विवरण दोनों लिखें।");
+      db.collection("notifications").add({
+        title: title, body: body, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function() {
+        document.getElementById('newNoticeTitle').value = "";
+        document.getElementById('newNoticeBody').value = "";
+        showMsg("सूचना सफलतापूर्वक प्रकाशित हो गई!");
+        loadNotices();
+      }).catch(function() {
+        showMsg("सूचना प्रकाशित करने की अनुमति नहीं है।");
+      });
+    });
+
+    auth.onAuthStateChanged(function(user) {
+      if (!user) {
+        document.getElementById('authForms').style.display = 'block';
+        document.getElementById('memberDashboard').style.display = 'none';
+        return;
+      }
+      document.getElementById('authForms').style.display = 'none';
+      document.getElementById('memberDashboard').style.display = 'block';
+      db.collection("users").doc(user.uid).get().then(function(snap) {
+        if (snap.exists) {
+          var data = snap.data();
+          document.getElementById('welcomeUser').textContent = "नमस्ते, " + data.name + " (" + data.district + ")";
+          var badge = document.getElementById('userStatusBadge');
+          if (data.status === 'verified') {
+            badge.textContent = "Verified ✓";
+            badge.className = "badge badge-verified";
+            document.getElementById('digitalCardBox').style.display = 'block';
+            document.getElementById('cardName').textContent = data.name;
+            document.getElementById('cardDistrict').textContent = data.district;
+            document.getElementById('cardId').textContent = data.memberId;
+            var verifyUrl = encodeURIComponent("https://kolektasamaj" + ".github.io/kol-ekta-samaj/?verify=" + data.memberId);
+            document.getElementById('cardQr').src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=150x150&data=" + verifyUrl;
+          } else {
+            badge.textContent = "Pending (सत्यापन लंबित)";
+            badge.className = "badge badge-pending";
+            document.getElementById('digitalCardBox').style.display = 'none';
+          }
+          if (data.role === 'founder' || data.role === 'office_bearer') {
+            loadPendingUsers();
+          }
+        }
+      });
+    });
+
+    loadNotices();
+  }
 </script>
 </body>
 </html>
