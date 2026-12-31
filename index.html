@@ -280,17 +280,18 @@
       <div class="card">
         <h2>🪪 नया सदस्य पंजीकरण (Join KES)</h2>
         <input type="text" id="regName" placeholder="पूरा नाम / Full Name" />
-        <input type="text" id="regDistrict" placeholder="जिला एवं प्रखंड / District & Block" />
-        <input type="tel" id="regPhone" placeholder="मोबाइल नंबर (केवल एडमिन सत्यापन हेतु)" />
-        <input type="email" id="regEmail" placeholder="ईमेल / Email" />
-        <input type="password" id="regPass" placeholder="पासवर्ड बनाएं (कम से कम 6 अक्षर)" />
+        <input type="text" id="regVillage" placeholder="गाँव / Village" />
+        <input type="text" id="regBlock" placeholder="प्रखंड / Block" />
+        <input type="text" id="regDistrict" placeholder="जिला / District" />
+        <input type="tel" id="regPhone" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर (1 नंबर से 10 सदस्य जुड़ सकते हैं)" />
+        <input type="password" id="regPass" placeholder="अपना अलग पासवर्ड बनाएं (कम से कम 6 अक्षर)" />
         <button type="button" class="btn btn-accent" id="regBtn">आवेदन जमा करें</button>
       </div>
 
       <div class="card">
         <h2>🔒 सदस्य / पदाधिकारी लॉगिन</h2>
-        <input type="email" id="loginEmail" placeholder="ईमेल / Email" />
-        <input type="password" id="loginPass" placeholder="पासवर्ड / Password" />
+        <input type="tel" id="loginPhone" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर / Phone Number" />
+        <input type="password" id="loginPass" placeholder="अपना पासवर्ड / Password" />
         <button type="button" class="btn" id="loginBtn">लॉगिन करें</button>
       </div>
     </div>
@@ -328,8 +329,8 @@
   <div id="sec-notice" class="section">
     <div class="card">
       <h2>📢 नई सूचना या फ़ोटो (News) पोस्ट करें</h2>
-      <input type="text" id="newNoticeTitle" placeholder="आपका नाम / न्यूज़ का शीर्षक" />
-      <textarea id="newNoticeBody" rows="3" placeholder="समाचार या सूचना लिखें..."></textarea>
+      <input type="text" id="newNoticeTitle" placeholder="न्यूज़ / कार्यक्रम का शीर्षक" />
+      <textarea id="newNoticeBody" rows="3" placeholder="समाचार या कार्यक्रम की पूरी जानकारी लिखें..."></textarea>
       <label style="font-size:0.82rem; font-weight:700; color:var(--navy);">📷 फ़ोटो चुनें (वैकल्पिक):</label>
       <input type="file" id="newNoticePhoto" accept="image/*" />
       <button type="button" class="btn btn-accent" id="pubNoticeBtn">सूचना / News प्रकाशित करें</button>
@@ -359,7 +360,7 @@
 
 <nav class="bottom-nav">
   <button type="button" class="active" data-tab="home">🏠<span>मुख्य पृष्ठ</span></button>
-  <button type="button" class="data-tab="member">🪪<span>मेरा कार्ड</span></button>
+  <button type="button" data-tab="member">🪪<span>मेरा कार्ड</span></button>
   <button type="button" data-tab="notice">🔔<span>सूचना केंद्र</span></button>
   <button type="button" data-tab="admin">👤<span>मेरी प्रोफ़ाइल</span></button>
 </nav>
