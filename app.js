@@ -1,4 +1,5 @@
 var currentLang = 'hi';
+var currentUserData = null;
 
 function showMsg(text) {
   var el = document.getElementById('statusMsg');
@@ -103,7 +104,7 @@ function initFirebaseApp() {
   function updateLiveMemberCount() {
     var el = document.getElementById('memberCountText');
     if (!el) return;
-    db.collection("users").get().then(function(snap) {
+    db.collection("users").where("status", "==", "verified").get().then(function(snap) {
       el.textContent = snap.size + " सदस्य";
     }).catch(function() {});
   }
@@ -133,12 +134,13 @@ function initFirebaseApp() {
       var first = true;
       snap.forEach(function(d) {
         var data = d.data();
+        var authorTag = data.author ? '<div style="font-size:0.74rem; color:#ea580c; font-weight:700; margin-top:2px;">पोस्टकर्ता: ' + data.author + '</div>' : '';
         var imgTag = data.photo ? '<img src="' + data.photo + '" alt="Notice" class="notice-img" />' : '';
         if (first && homeBox) {
-          homeBox.innerHTML = '<strong>🔔 ' + data.title + '</strong><p style="font-size:0.82rem; margin-top:4px;">' + data.body + '</p>' + imgTag;
+          homeBox.innerHTML = '<strong>🔔 ' + data.title + '</strong>' + authorTag + '<p style="font-size:0.82rem; margin-top:4px;">' + data.body + '</p>' + imgTag;
           first = false;
         }
-        list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:12px 0;"><strong>' + data.title + '</strong><p style="font-size:0.85rem; margin-top:4px;">' + data.body + '</p>' + imgTag + '</div>';
+        list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:12px 0;"><strong>' + data.title + '</strong>' + authorTag + '<p style="font-size:0.85rem; margin-top:4px;">' + data.body + '</p>' + imgTag + '</div>';
       });
     }).catch(function() {
       list.innerHTML = '<p style="color:var(--muted);">KES डिजिटल सदस्यता अभियान जारी है।</p>';
@@ -159,7 +161,7 @@ function initFirebaseApp() {
       showMsg("पदाधिकारी सफलतापूर्वक जोड़ दिया गया!");
       loadLeaders();
     }).catch(function() {
-      showMsg("केवल Founder / CEO ही पदाधिकारी जोड़ सकते हैं।");
+      showMsg("केवल Founder या CEO ही पदाधिकारी जोड़ सकते हैं।");
     });
   });
 
@@ -181,8 +183,7 @@ function initFirebaseApp() {
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
     }).then(function() {
-      showMsg("पंजीकरण सफल! आपका आवेदन सत्यापन (Pending) के लिए भेज दिया गया है।");
-      updateLiveMemberCount();
+      showMsg("पंजीकरण सफल! Founder/CEO द्वारा Verify करने के बाद आपका सदस्य कार्ड सक्रिय होगा और सदस्य संख्या बढ़ेगी।");
     }).catch(function(err) {
       showMsg("त्रुटि: " + err.message);
     });
@@ -192,7 +193,7 @@ function initFirebaseApp() {
     var email = document.getElementById('loginEmail').value.trim();
     var pass = document.getElementById('loginPass').value;
     auth.signInWithEmailAndPassword(email, pass).then(function() {
-      showMsg("लॉगिन सफल!");
+      showMsg("लॉगिन सफल! अब आप सूचना केंद्र में फ़ोटो व कार्यक्रम पोस्ट कर सकते हैं।");
     }).catch(function() {
       showMsg("लॉगिन विफल: ईमेल या पासवर्ड जांचें।");
     });
@@ -208,10 +209,11 @@ function initFirebaseApp() {
         name: name, district: district, memberId: memberId, status: "verified"
       });
     }).then(function() {
-      showMsg("सदस्य को सफलतापूर्वक Verified कर दिया गया है!");
+      showMsg("सदस्य को सफलतापूर्वक Verified कर दिया गया है और सदस्य संख्या बढ़ गई है!");
       loadPendingUsers();
+      updateLiveMemberCount();
     }).catch(function(err) {
-      showMsg("अनुमति नहीं है: " + err.message);
+      showMsg("केवल Founder या CEO ही Verify कर सकते हैं: " + err.message);
     });
   };
 
@@ -228,21 +230,27 @@ function initFirebaseApp() {
         box.innerHTML += '<div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px;"><strong>' + u.name + '</strong> (' + u.district + ')<br/><small>ID: ' + u.memberId + ' | फ़ोन: ' + (u.phone || '-') + '</small><br/><button type="button" class="btn btn-sm" style="margin-top:6px; background:#15803d;" onclick="verifyUser(\'' + d.id + '\',\'' + u.memberId + '\',\'' + u.name + '\',\'' + u.district + '\')">✓ Verify करें</button></div>';
       });
     }).catch(function() {
-      box.innerHTML = "<p>एडमिन अधिकार आवश्यक हैं।</p>";
+      box.innerHTML = "<p>केवल Founder या CEO ही आवेदन देख सकते हैं।</p>";
     });
   }
 
   document.getElementById('pubNoticeBtn').addEventListener('click', function() {
+    if (!auth.currentUser) {
+      showMsg("सूचना या फ़ोटो पोस्ट करने के लिए पहले 'मेरा कार्ड' में जाकर सदस्य के रूप में जुड़ें / लॉगिन करें।");
+      return window.goTab('member');
+    }
     var title = document.getElementById('newNoticeTitle').value.trim();
     var body = document.getElementById('newNoticeBody').value.trim();
     var photoInput = document.getElementById('newNoticePhoto');
     var file = photoInput && photoInput.files ? photoInput.files[0] : null;
     if (!title || !body) return showMsg("शीर्षक और विवरण दोनों लिखें।");
-    showMsg("सूचना प्रकाशित हो रही है, कृपया प्रतीक्षा करें...");
+    showMsg("सूचना व फ़ोटो प्रकाशित हो रही है, कृपया प्रतीक्षा करें...");
     compressImageFile(file, function(photoData) {
+      var authorName = (currentUserData && currentUserData.name) ? currentUserData.name : "सदस्य";
       var docObj = {
         title: title,
         body: body,
+        author: authorName,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
       if (photoData) docObj.photo = photoData;
@@ -250,16 +258,17 @@ function initFirebaseApp() {
         document.getElementById('newNoticeTitle').value = "";
         document.getElementById('newNoticeBody').value = "";
         if (photoInput) photoInput.value = "";
-        showMsg("सूचना (फ़ोटो सहित) सफलतापूर्वक प्रकाशित हो गई!");
+        showMsg("आपकी सूचना (फ़ोटो सहित) सफलतापूर्वक प्रकाशित हो गई!");
         loadNotices();
       }).catch(function() {
-        showMsg("सूचना प्रकाशित करने की अनुमति नहीं है।");
+        showMsg("पोस्ट करने के लिए सदस्य लॉगिन आवश्यक है।");
       });
     });
   });
 
   auth.onAuthStateChanged(function(user) {
     if (!user) {
+      currentUserData = null;
       document.getElementById('authForms').style.display = 'block';
       document.getElementById('memberDashboard').style.display = 'none';
       return;
@@ -269,6 +278,7 @@ function initFirebaseApp() {
     db.collection("users").doc(user.uid).get().then(function(snap) {
       if (snap.exists) {
         var data = snap.data();
+        currentUserData = data;
         document.getElementById('welcomeUser').textContent = "नमस्ते, " + data.name + " (" + data.district + ")";
         var badge = document.getElementById('userStatusBadge');
         if (data.status === 'verified') {
@@ -285,7 +295,7 @@ function initFirebaseApp() {
           badge.className = "badge badge-pending";
           document.getElementById('digitalCardBox').style.display = 'none';
         }
-        if (data.role === 'founder' || data.role === 'office_bearer') {
+        if (data.role === 'founder' || data.role === 'ceo') {
           loadPendingUsers();
         }
       }
