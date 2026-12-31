@@ -73,6 +73,15 @@ function compressImageFile(file, callback) {
   reader.readAsDataURL(file);
 }
 
+function makeMemberKey(name, phone) {
+  var cleanName = name.trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097F]/g, '');
+  var hex = '';
+  for (var i = 0; i < cleanName.length; i++) {
+    hex += cleanName.charCodeAt(i).toString(16);
+  }
+  return (hex || 'user') + "_" + phone + "@kes.in";
+}
+
 function loadScript(src, cb) {
   var s = document.createElement('script');
   s.src = src;
@@ -167,35 +176,70 @@ function initFirebaseApp() {
 
   document.getElementById('regBtn').addEventListener('click', function() {
     var name = document.getElementById('regName').value.trim();
+    var village = document.getElementById('regVillage').value.trim();
+    var block = document.getElementById('regBlock').value.trim();
     var district = document.getElementById('regDistrict').value.trim();
-    var phone = document.getElementById('regPhone').value.trim();
-    var email = document.getElementById('regEmail').value.trim();
+    var phone = document.getElementById('regPhone').value.replace(/\D/g, '');
     var pass = document.getElementById('regPass').value;
-    if (!name || !district || !email || pass.length < 6) {
-      return showMsg("कृपया सभी जानकारी भरें (पासवर्ड कम से कम 6 अक्षर का हो)।");
+    if (!name || !village || !block || !district || phone.length !== 10 || pass.length < 6) {
+      return showMsg("कृपया नाम, गाँव, प्रखंड, जिला, सही 10 अंकों का मोबाइल नंबर और कम से कम 6 अक्षर का पासवर्ड भरें।");
     }
-    showMsg("आवेदन जमा हो रहा है, कृपया प्रतीक्षा करें...");
-    auth.createUserWithEmailAndPassword(email, pass).then(function(cred) {
+    var fullAddress = "ग्राम: " + village + ", प्रखंड: " + block + ", जिला: " + district;
+    var internalId = makeMemberKey(name, phone);
+    showMsg("आवेदन जांचा और जमा किया जा रहा है, कृपया प्रतीक्षा करें...");
+    db.collection("users").where("phone", "==", phone).get().then(function(snap) {
+      if (snap.size >= 10) {
+        throw new Error("इस मोबाइल नंबर से अधिकतम 10 सदस्य पहले ही जुड़ चुके हैं।");
+      }
+      return auth.createUserWithEmailAndPassword(internalId, pass);
+    }).then(function(cred) {
       return db.collection("users").doc(cred.user.uid).set({
-        name: name, district: district, phone: phone, email: email,
+        name: name, village: village, block: block, district: fullAddress,
+        phone: phone, authKey: internalId,
         role: "member", status: "pending",
         memberId: "KES-" + Math.floor(100000 + Math.random() * 900000),
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
     }).then(function() {
-      showMsg("पंजीकरण सफल! Founder/CEO द्वारा Verify करने के बाद आपका सदस्य कार्ड सक्रिय होगा और सदस्य संख्या बढ़ेगी।");
+      showMsg("पंजीकरण सफल! Founder/CEO द्वारा Verify करने के बाद आपका सदस्य कार्ड सक्रिय होगा।");
     }).catch(function(err) {
-      showMsg("त्रुटि: " + err.message);
+      if (err && err.code === 'auth/email-already-in-use') {
+        showMsg("इस नाम और मोबाइल नंबर से खाता पहले से बना है—कृपया नीचे लॉगिन करें।");
+      } else {
+        showMsg("त्रुटि: " + err.message);
+      }
     });
   });
 
   document.getElementById('loginBtn').addEventListener('click', function() {
-    var email = document.getElementById('loginEmail').value.trim();
+    var phone = document.getElementById('loginPhone').value.replace(/\D/g, '');
     var pass = document.getElementById('loginPass').value;
-    auth.signInWithEmailAndPassword(email, pass).then(function() {
-      showMsg("लॉगिन सफल! अब आप सूचना केंद्र में फ़ोटो व कार्यक्रम पोस्ट कर सकते हैं।");
-    }).catch(function() {
-      showMsg("लॉगिन विफल: ईमेल या पासवर्ड जांचें।");
+    if (phone.length !== 10 || !pass) {
+      return showMsg("कृपया 10 अंकों का मोबाइल नंबर और पासवर्ड डालें।");
+    }
+    showMsg("खाता जांचा जा रहा है...");
+    db.collection("users").where("phone", "==", phone).get().then(function(snap) {
+      if (snap.empty) {
+        throw new Error("इस मोबाइल नंबर से कोई सदस्य पंजीकृत नहीं है।");
+      }
+      var keys = [];
+      snap.forEach(function(d) {
+        var u = d.data();
+        keys.push(u.authKey || makeMemberKey(u.name || '', phone));
+      });
+      function tryNext(idx) {
+        if (idx >= keys.length) {
+          return showMsg("लॉगिन विफल: पासवर्ड गलत है, कृपया सही पासवर्ड डालें।");
+        }
+        auth.signInWithEmailAndPassword(keys[idx], pass).then(function() {
+          showMsg("लॉगिन सफल! अब आप सूचना केंद्र में फ़ोटो व कार्यक्रम पोस्ट कर सकते हैं।");
+        }).catch(function() {
+          tryNext(idx + 1);
+        });
+      }
+      tryNext(0);
+    }).catch(function(err) {
+      showMsg(err.message);
     });
   });
 
