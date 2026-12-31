@@ -1,0 +1,15 @@
+{
+  "name": "कोल एकता समाज",
+  "short_name": "कोल एकता समाज",
+  "start_url": "/kol-ekta-samaj/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://github.io",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}
