@@ -9,6 +9,12 @@ function showMsg(text) {
   setTimeout(function() { el.classList.remove('show'); }, 6000);
 }
 
+window.toggleLeaders = function() {
+  var box = document.getElementById('leaderList');
+  if (!box) return;
+  box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+};
+
 window.goTab = function(tabName) {
   document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
   document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
@@ -46,6 +52,26 @@ if (langBtn) {
   });
 }
 
+function compressImageFile(file, callback) {
+  if (!file) return callback(null);
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement('canvas');
+      var maxW = 720;
+      var scale = img.width > maxW ? (maxW / img.width) : 1;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      callback(canvas.toDataURL('image/jpeg', 0.72));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 function loadScript(src, cb) {
   var s = document.createElement('script');
   s.src = src;
@@ -74,6 +100,14 @@ function initFirebaseApp() {
   var auth = firebase.auth();
   var db = firebase.firestore();
 
+  function updateLiveMemberCount() {
+    var el = document.getElementById('memberCountText');
+    if (!el) return;
+    db.collection("users").get().then(function(snap) {
+      el.textContent = snap.size + " सदस्य";
+    }).catch(function() {});
+  }
+
   function loadLeaders() {
     var box = document.getElementById('leaderList');
     db.collection("office_bearers").orderBy("createdAt", "asc").get().then(function(snap) {
@@ -99,11 +133,12 @@ function initFirebaseApp() {
       var first = true;
       snap.forEach(function(d) {
         var data = d.data();
+        var imgTag = data.photo ? '<img src="' + data.photo + '" alt="Notice" class="notice-img" />' : '';
         if (first && homeBox) {
-          homeBox.innerHTML = '<strong>🔔 ' + data.title + '</strong><p style="font-size:0.82rem; margin-top:4px;">' + data.body + '</p>';
+          homeBox.innerHTML = '<strong>🔔 ' + data.title + '</strong><p style="font-size:0.82rem; margin-top:4px;">' + data.body + '</p>' + imgTag;
           first = false;
         }
-        list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:10px 0;"><strong>' + data.title + '</strong><p style="font-size:0.85rem; margin-top:3px;">' + data.body + '</p></div>';
+        list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:12px 0;"><strong>' + data.title + '</strong><p style="font-size:0.85rem; margin-top:4px;">' + data.body + '</p>' + imgTag + '</div>';
       });
     }).catch(function() {
       list.innerHTML = '<p style="color:var(--muted);">KES डिजिटल सदस्यता अभियान जारी है।</p>';
@@ -147,6 +182,7 @@ function initFirebaseApp() {
       });
     }).then(function() {
       showMsg("पंजीकरण सफल! आपका आवेदन सत्यापन (Pending) के लिए भेज दिया गया है।");
+      updateLiveMemberCount();
     }).catch(function(err) {
       showMsg("त्रुटि: " + err.message);
     });
@@ -199,16 +235,26 @@ function initFirebaseApp() {
   document.getElementById('pubNoticeBtn').addEventListener('click', function() {
     var title = document.getElementById('newNoticeTitle').value.trim();
     var body = document.getElementById('newNoticeBody').value.trim();
+    var photoInput = document.getElementById('newNoticePhoto');
+    var file = photoInput && photoInput.files ? photoInput.files[0] : null;
     if (!title || !body) return showMsg("शीर्षक और विवरण दोनों लिखें।");
-    db.collection("notifications").add({
-      title: title, body: body, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function() {
-      document.getElementById('newNoticeTitle').value = "";
-      document.getElementById('newNoticeBody').value = "";
-      showMsg("सूचना सफलतापूर्वक प्रकाशित हो गई!");
-      loadNotices();
-    }).catch(function() {
-      showMsg("सूचना प्रकाशित करने की अनुमति नहीं है।");
+    showMsg("सूचना प्रकाशित हो रही है, कृपया प्रतीक्षा करें...");
+    compressImageFile(file, function(photoData) {
+      var docObj = {
+        title: title,
+        body: body,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if (photoData) docObj.photo = photoData;
+      db.collection("notifications").add(docObj).then(function() {
+        document.getElementById('newNoticeTitle').value = "";
+        document.getElementById('newNoticeBody').value = "";
+        if (photoInput) photoInput.value = "";
+        showMsg("सूचना (फ़ोटो सहित) सफलतापूर्वक प्रकाशित हो गई!");
+        loadNotices();
+      }).catch(function() {
+        showMsg("सूचना प्रकाशित करने की अनुमति नहीं है।");
+      });
     });
   });
 
@@ -246,6 +292,7 @@ function initFirebaseApp() {
     });
   });
 
+  updateLiveMemberCount();
   loadLeaders();
   loadNotices();
 }
