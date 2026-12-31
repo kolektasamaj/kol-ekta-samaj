@@ -82,6 +82,17 @@ function makeMemberKey(name, phone) {
   return (hex || 'user') + "_" + phone + "@kes.in";
 }
 
+function detectAutoRole(name) {
+  var n = name.trim().toLowerCase();
+  if (n.indexOf('rajesh kol') !== -1 || n.indexOf('राजेश कोल') !== -1) {
+    return { role: 'founder', status: 'verified' };
+  }
+  if (n.indexOf('ranjit kol') !== -1 || n.indexOf('रंजीत कोल') !== -1) {
+    return { role: 'ceo', status: 'verified' };
+  }
+  return { role: 'member', status: 'pending' };
+}
+
 function loadScript(src, cb) {
   var s = document.createElement('script');
   s.src = src;
@@ -186,6 +197,8 @@ function initFirebaseApp() {
     }
     var fullAddress = "ग्राम: " + village + ", प्रखंड: " + block + ", जिला: " + district;
     var internalId = makeMemberKey(name, phone);
+    var autoInfo = detectAutoRole(name);
+    var memberId = "KES-" + Math.floor(100000 + Math.random() * 900000);
     showMsg("आवेदन जांचा और जमा किया जा रहा है, कृपया प्रतीक्षा करें...");
     db.collection("users").where("phone", "==", phone).get().then(function(snap) {
       if (snap.size >= 10) {
@@ -196,12 +209,20 @@ function initFirebaseApp() {
       return db.collection("users").doc(cred.user.uid).set({
         name: name, village: village, block: block, district: fullAddress,
         phone: phone, authKey: internalId,
-        role: "member", status: "pending",
-        memberId: "KES-" + Math.floor(100000 + Math.random() * 900000),
+        role: autoInfo.role, status: autoInfo.status,
+        memberId: memberId,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
     }).then(function() {
-      showMsg("पंजीकरण सफल! Founder/CEO द्वारा Verify करने के बाद आपका सदस्य कार्ड सक्रिय होगा।");
+      if (autoInfo.status === 'verified') {
+        db.collection("public_verifications").doc(memberId).set({
+          name: name, district: fullAddress, memberId: memberId, status: "verified"
+        }).catch(function() {});
+        showMsg("बधाई हो! आपका " + autoInfo.role.toUpperCase() + " खाता और डिजिटल ID कार्ड अपने आप Verified हो गया है!");
+        updateLiveMemberCount();
+      } else {
+        showMsg("पंजीकरण सफल! Founder/CEO द्वारा Verify करने के बाद आपका सदस्य कार्ड सक्रिय होगा।");
+      }
     }).catch(function(err) {
       if (err && err.code === 'auth/email-already-in-use') {
         showMsg("इस नाम और मोबाइल नंबर से खाता पहले से बना है—कृपया नीचे लॉगिन करें।");
@@ -326,7 +347,7 @@ function initFirebaseApp() {
         document.getElementById('welcomeUser').textContent = "नमस्ते, " + data.name + " (" + data.district + ")";
         var badge = document.getElementById('userStatusBadge');
         if (data.status === 'verified') {
-          badge.textContent = "Verified ✓";
+          badge.textContent = "Verified ✓ (" + data.role.toUpperCase() + ")";
           badge.className = "badge badge-verified";
           document.getElementById('digitalCardBox').style.display = 'block';
           document.getElementById('cardName').textContent = data.name;
