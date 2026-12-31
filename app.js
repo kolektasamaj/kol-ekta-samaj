@@ -109,7 +109,7 @@ loadScript(base + "firebase-app-compat.js", function() {
 
 function initFirebaseApp() {
   var firebaseConfig = {
-    apiKey: "AIzaSyC0aLjHeLVPIuKnzyQmK3blv",
+    apiKey: "AIzaSyC0aLjHeLVPIuKnzyQmK3blv_यहाँ_पूरा_पेस्ट_करें",
     authDomain: "kol-ekta-samaj" + ".firebaseapp.com",
     projectId: "kol-ekta-samaj",
     storageBucket: "kol-ekta-samaj.firebasestorage.app",
