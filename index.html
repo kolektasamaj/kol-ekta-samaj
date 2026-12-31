@@ -64,12 +64,31 @@
       display: inline-block; margin-top: 14px; background: rgba(0,0,0,0.28);
       padding: 5px 14px; border-radius: 99px; font-size: 0.74rem; color: #fde68a; font-weight: 600;
     }
-    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .stat-box {
       background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px;
       display: flex; align-items: center; justify-content: center; gap: 8px;
       font-weight: 800; font-size: 0.92rem; color: var(--navy); cursor: pointer;
       box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    .leader-card {
+      background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 14px;
+      border: 1.5px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: none;
+    }
+    .leader-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 4px; border-bottom: 1px solid #f1f5f9;
+    }
+    .leader-row:last-child { border-bottom: none; }
+    .leader-left { display: flex; align-items: center; gap: 10px; }
+    .leader-dp {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--saffron); flex-shrink: 0;
+    }
+    .role-pill {
+      background: #eff6ff; color: var(--navy); font-size: 0.72rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 99px; border: 1px solid #bfdbfe;
     }
     .sec-heading { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin: 14px 0 10px; }
     .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -92,27 +111,13 @@
     }
     .service-icon { font-size: 1.45rem; margin-bottom: 5px; }
     .service-title { font-size: 0.74rem; font-weight: 700; color: var(--navy); }
-    .leader-card {
-      background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 14px;
-      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-    }
-    .leader-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 4px; border-bottom: 1px solid #f1f5f9;
-    }
-    .leader-row:last-child { border-bottom: none; }
-    .leader-left { display: flex; align-items: center; gap: 10px; }
-    .leader-dp {
-      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--saffron); flex-shrink: 0;
-    }
-    .role-pill {
-      background: #eff6ff; color: var(--navy); font-size: 0.72rem; font-weight: 800;
-      padding: 4px 10px; border-radius: 99px; border: 1px solid #bfdbfe;
-    }
     .notice-box {
       background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px;
       margin-bottom: 14px;
+    }
+    .notice-img {
+      width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px;
+      margin-top: 8px; border: 1px solid #e2e8f0;
     }
     .helpline-bar {
       text-align: center; font-size: 0.78rem; color: var(--navy); padding: 10px;
@@ -189,8 +194,25 @@
     </div>
 
     <div class="stats-row">
-      <div class="stat-box" onclick="goTab('member')">👥 <span>12,500+ सदस्य</span></div>
-      <div class="stat-box" onclick="document.getElementById('leadersSection').scrollIntoView({behavior:'smooth'})">🏛️ <span>पदाधिकारी</span></div>
+      <div class="stat-box" onclick="goTab('member')">👥 <span id="memberCountText">0 सदस्य</span></div>
+      <div class="stat-box" onclick="toggleLeaders()">🏛️ <span>पदाधिकारी ▾</span></div>
+    </div>
+
+    <div class="leader-card" id="leaderList">
+      <div class="leader-row">
+        <div class="leader-left">
+          <img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" />
+          <div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
+        </div>
+        <span class="role-pill">Founder (संस्थापक)</span>
+      </div>
+      <div class="leader-row">
+        <div class="leader-left">
+          <img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" />
+          <div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
+        </div>
+        <span class="role-pill">CEO</span>
+      </div>
     </div>
 
     <div class="sec-heading">हमारे 4 मुख्य संकल्प / Core Pillars</div>
@@ -239,24 +261,6 @@
       <div class="service-card" onclick="goTab('notice')">
         <div class="service-icon">📅</div>
         <div class="service-title">समाचार एवं कार्यक्रम</div>
-      </div>
-    </div>
-
-    <div class="sec-heading" id="leadersSection">🏛️ संगठन नेतृत्व / पदाधिकारी</div>
-    <div class="leader-card" id="leaderList">
-      <div class="leader-row">
-        <div class="leader-left">
-          <img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" />
-          <div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
-        </div>
-        <span class="role-pill">Founder (संस्थापक)</span>
-      </div>
-      <div class="leader-row">
-        <div class="leader-left">
-          <img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" />
-          <div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
-        </div>
-        <span class="role-pill">CEO</span>
       </div>
     </div>
 
@@ -323,7 +327,16 @@
 
   <div id="sec-notice" class="section">
     <div class="card">
-      <h2>🔔 आधिकारिक सूचना केंद्र / Notice Board</h2>
+      <h2>📢 नई सूचना या फ़ोटो (News) पोस्ट करें</h2>
+      <input type="text" id="newNoticeTitle" placeholder="आपका नाम / न्यूज़ का शीर्षक" />
+      <textarea id="newNoticeBody" rows="3" placeholder="समाचार या सूचना लिखें..."></textarea>
+      <label style="font-size:0.82rem; font-weight:700; color:var(--navy);">📷 फ़ोटो चुनें (वैकल्पिक):</label>
+      <input type="file" id="newNoticePhoto" accept="image/*" />
+      <button type="button" class="btn btn-accent" id="pubNoticeBtn">सूचना / News प्रकाशित करें</button>
+    </div>
+
+    <div class="card">
+      <h2>🔔 सभी आधिकारिक सूचनाएं / Notice Board</h2>
       <div id="noticeList"><p style="color:var(--muted);">आधिकारिक सूचनाएं लोड हो रही हैं...</p></div>
     </div>
   </div>
@@ -341,19 +354,12 @@
       <input type="text" id="leaderAreaInput" placeholder="क्षेत्र / जिला (वैकल्पिक)" />
       <button type="button" class="btn btn-accent" id="addLeaderBtn">पदाधिकारी सूची में जोड़ें</button>
     </div>
-
-    <div class="card">
-      <h2>📢 नई आधिकारिक सूचना जारी करें</h2>
-      <input type="text" id="newNoticeTitle" placeholder="सूचना का शीर्षक" />
-      <textarea id="newNoticeBody" rows="3" placeholder="सूचना का विवरण लिखें..."></textarea>
-      <button type="button" class="btn" id="pubNoticeBtn">सूचना प्रकाशित करें</button>
-    </div>
   </div>
 </div>
 
 <nav class="bottom-nav">
   <button type="button" class="active" data-tab="home">🏠<span>मुख्य पृष्ठ</span></button>
-  <button type="button" data-tab="member">🪪<span>मेरा कार्ड</span></button>
+  <button type="button" class="data-tab="member">🪪<span>मेरा कार्ड</span></button>
   <button type="button" data-tab="notice">🔔<span>सूचना केंद्र</span></button>
   <button type="button" data-tab="admin">👤<span>मेरी प्रोफ़ाइल</span></button>
 </nav>
