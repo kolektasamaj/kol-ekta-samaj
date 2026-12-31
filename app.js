@@ -109,12 +109,12 @@ loadScript(base + "firebase-app-compat.js", function() {
 
 function initFirebaseApp() {
   var firebaseConfig = {
-    apiKey: "यहाँ_अपनी_असली_API_KEY_पेस्ट_करें",
+    apiKey: "AIzaSyC0aLjHeLVPIuKnzyQmK3blv",
     authDomain: "kol-ekta-samaj" + ".firebaseapp.com",
     projectId: "kol-ekta-samaj",
     storageBucket: "kol-ekta-samaj.firebasestorage.app",
-    messagingSenderId: "847448774380",
-    appId: "1:847448774380:web:5a38d9f8c7a8d1a2c3e4f5"
+    messagingSenderId: "778482211697",
+    appId: "1:778482211697:web:b0809f5b7bd68cc19a34d0"
   };
 
   firebase.initializeApp(firebaseConfig);
