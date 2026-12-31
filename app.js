@@ -1,10 +1,4 @@
 var currentLang = 'hi';
-var pillarTexts = {
-  unity: "🤝 <b>सामाजिक एकता:</b> गाँव, प्रखंड और जिला स्तर पर समाज के परिवारों को एक मंच पर लाना, आपसी भाईचारा बढ़ाना और सामाजिक विवादों का शांतिपूर्ण समाधान करना।",
-  edu: "📚 <b>शिक्षा एवं युवा:</b> छात्रों के लिए करियर मार्गदर्शन, छात्रवृत्ति योजनाओं की जानकारी, प्रतियोगी परीक्षाओं की तैयारी में सहयोग और युवा नेतृत्व तैयार करना।",
-  job: "💼 <b>रोजगार एवं कौशल:</b> युवाओं को कौशल प्रशिक्षण (Skill Training), सरकारी व निजी नौकरी के अवसरों की सूचना और स्वरोजगार योजनाओं से जोड़ना।",
-  women: "👩‍👧‍👦 <b>महिला सशक्तिकरण:</b> महिलाओं को स्वयं सहायता समूहों (SHG), शिक्षा, स्वास्थ्य जागरूकता और संगठन के निर्णय लेने में बराबर की भागीदारी देना।"
-};
 
 function showMsg(text) {
   var el = document.getElementById('statusMsg');
@@ -15,34 +9,42 @@ function showMsg(text) {
   setTimeout(function() { el.classList.remove('show'); }, 6000);
 }
 
-document.querySelectorAll('.pillar-box').forEach(function(box) {
-  box.addEventListener('click', function() {
-    document.querySelectorAll('.pillar-box').forEach(function(b) { b.classList.remove('active-pillar'); });
-    box.classList.add('active-pillar');
-    var detail = document.getElementById('pillarDetailBox');
-    detail.innerHTML = pillarTexts[box.getAttribute('data-p')];
-    detail.style.display = 'block';
-  });
-});
+window.goTab = function(tabName) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+  var targetSec = document.getElementById('sec-' + tabName);
+  if (targetSec) targetSec.classList.add('active');
+  var targetBtn = document.querySelector('.bottom-nav button[data-tab="' + tabName + '"]');
+  if (targetBtn) targetBtn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 document.querySelectorAll('.bottom-nav button').forEach(function(btn) {
   btn.addEventListener('click', function() {
-    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
-    document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
-    document.getElementById('sec-' + btn.getAttribute('data-tab')).classList.add('active');
-    btn.classList.add('active');
+    window.goTab(btn.getAttribute('data-tab'));
   });
 });
 
-document.getElementById('langBtn').addEventListener('click', function() {
-  currentLang = currentLang === 'hi' ? 'en' : 'hi';
-  document.getElementById('langBtn').textContent = currentLang === 'hi' ? 'English' : 'हिंदी';
-  document.getElementById('appTitle').textContent = currentLang === 'hi' ? 'कोल एकता समाज (KES)' : 'Kol Ekta Samaj (KES)';
-  document.getElementById('appSub').textContent = currentLang === 'hi' ? 'संगठन • शिक्षा • रोजगार • सम्मान' : 'Unity • Education • Employment • Dignity';
-  document.getElementById('aboutTitle').textContent = currentLang === 'hi' ? 'समाज का परिचय एवं उद्देश्य' : 'About & Mission';
-  document.getElementById('leaderTitle').textContent = currentLang === 'hi' ? '🏛️ संगठन नेतृत्व एवं मुख्य पदाधिकारी' : '🏛️ Leadership & Key Office-Bearers';
-  document.getElementById('noticeTitle').textContent = currentLang === 'hi' ? '📢 आधिकारिक सूचना केंद्र' : '📢 Official Notification Centre';
+document.querySelectorAll('[data-info]').forEach(function(card) {
+  card.addEventListener('click', function() {
+    var box = document.getElementById('infoPopup');
+    if (!box) return;
+    box.textContent = card.getAttribute('data-info');
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 });
+
+var langBtn = document.getElementById('langBtn');
+if (langBtn) {
+  langBtn.addEventListener('click', function() {
+    currentLang = currentLang === 'hi' ? 'en' : 'hi';
+    document.getElementById('appTitle').textContent = currentLang === 'hi' ? 'कोल एकता समाज' : 'KOL EKTA SAMAJ';
+    document.getElementById('sarnaText').textContent = currentLang === 'hi' ? '🌿 धर्म: सरना (कोड: 866)' : '🌿 Religion: Sarna (Code: 866)';
+    document.getElementById('heroTitle').textContent = currentLang === 'hi' ? 'एकता ही हमारी सबसे बड़ी शक्ति है' : 'Unity Is Our Greatest Strength';
+    document.getElementById('heroSub').textContent = currentLang === 'hi' ? 'संगठित समाज, सशक्त समाज | सुख-दुख में साथी' : 'United Community, Empowered Community';
+  });
+}
 
 function loadScript(src, cb) {
   var s = document.createElement('script');
@@ -75,12 +77,11 @@ function initFirebaseApp() {
   function loadLeaders() {
     var box = document.getElementById('leaderList');
     db.collection("office_bearers").orderBy("createdAt", "asc").get().then(function(snap) {
-      var html = '<div class="leader-item"><div class="leader-info"><img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" /><div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div></div><span class="role-tag">Founder (संस्थापक)</span></div>' +
-                 '<div class="leader-item"><div class="leader-info"><img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" /><div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div></div><span class="role-tag">CEO</span></div>';
+      var html = '<div class="leader-row"><div class="leader-left"><img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" /><div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div></div><span class="role-pill">Founder (संस्थापक)</span></div>' +
+                 '<div class="leader-row"><div class="leader-left"><img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" /><div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div></div><span class="role-pill">CEO</span></div>';
       snap.forEach(function(d) {
         var l = d.data();
-        var ini = l.name ? l.name.charAt(0).toUpperCase() : 'K';
-        html += '<div class="leader-item"><div class="leader-info"><div class="leader-avatar-txt">' + ini + '</div><div><strong>' + l.name + '</strong><br><small style="color:var(--muted);">' + (l.area || 'केंद्रीय इकाई') + '</small></div></div><span class="role-tag">' + l.role + '</span></div>';
+        html += '<div class="leader-row"><div class="leader-left"><img src="kes-logo.jpg" alt="Leader" class="leader-dp" /><div><strong>' + l.name + '</strong><br><small style="color:var(--muted);">' + (l.area || 'केंद्रीय इकाई') + '</small></div></div><span class="role-pill">' + l.role + '</span></div>';
       });
       box.innerHTML = html;
     }).catch(function() {});
@@ -88,18 +89,24 @@ function initFirebaseApp() {
 
   function loadNotices() {
     var list = document.getElementById('noticeList');
+    var homeBox = document.getElementById('homeNoticePreview');
     db.collection("notifications").orderBy("createdAt", "desc").get().then(function(snap) {
       if (snap.empty) {
         list.innerHTML = '<p style="color:var(--muted);">अभी कोई नई सूचना नहीं है।</p>';
         return;
       }
       list.innerHTML = '';
+      var first = true;
       snap.forEach(function(d) {
         var data = d.data();
-        list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:8px 0;"><strong>' + data.title + '</strong><p style="font-size:0.85rem; margin-top:2px;">' + data.body + '</p></div>';
+        if (first && homeBox) {
+          homeBox.innerHTML = '<strong>🔔 ' + data.title + '</strong><p style="font-size:0.82rem; margin-top:4px;">' + data.body + '</p>';
+          first = false;
+        }
+        list.innerHTML += '<div style="border-bottom:1px solid #e2e8f0; padding:10px 0;"><strong>' + data.title + '</strong><p style="font-size:0.85rem; margin-top:3px;">' + data.body + '</p></div>';
       });
     }).catch(function() {
-      list.innerHTML = '<p style="color:var(--muted);">अभी कोई नई सूचना नहीं है।</p>';
+      list.innerHTML = '<p style="color:var(--muted);">KES डिजिटल सदस्यता अभियान जारी है।</p>';
     });
   }
 
@@ -114,7 +121,7 @@ function initFirebaseApp() {
       document.getElementById('leaderNameInput').value = "";
       document.getElementById('leaderRoleInput').value = "";
       document.getElementById('leaderAreaInput').value = "";
-      showMsg("पदाधिकारी / सदस्य सफलतापूर्वक जोड़ दिया गया!");
+      showMsg("पदाधिकारी सफलतापूर्वक जोड़ दिया गया!");
       loadLeaders();
     }).catch(function() {
       showMsg("केवल Founder / CEO ही पदाधिकारी जोड़ सकते हैं।");
