@@ -1,194 +1,293 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="mnjdbxFfIFGqyJHFkiyUSW6AGH4VxmdPQmqieI7z34I" />
-  <title>कोल एकता समाज (KES) | Kol Ekta Samaj — आधिकारिक पोर्टल</title>
-  <meta name="description" content="कोल एकता समाज (Kol Ekta Samaj - KES) का आधिकारिक डिजिटल पोर्टल। संस्थापक (Founder): राजेश कोल, CEO: रंजीत कोल। सामाजिक एकता, शिक्षा, रोजगार कौशल, महिला सशक्तिकरण और डिजिटल सदस्यता कार्ड।" />
-  <meta name="keywords" content="कोल एकता समाज, Kol Ekta Samaj, KES, Rajesh Kol, राजेश कोल, Ranjit Kol, रंजीत कोल, Kol Ekta Samaj Membership" />
+  <title>कोल एकता समाज | KOL EKTA SAMAJ (KES) — आधिकारिक पोर्टल</title>
+  <meta name="description" content="कोल एकता समाज (KOL EKTA SAMAJ - KES) | धर्म: सरना (कोड: 866)। संस्थापक (Founder): राजेश कोल, CEO: रंजीत कोल। संगठित समाज, सशक्त समाज।" />
+  <meta name="keywords" content="कोल एकता समाज, Kol Ekta Samaj, KES, सरना धर्म 866, राजेश कोल, Rajesh Kol, रंजीत कोल, Ranjit Kol" />
   <link rel="icon" type="image/jpeg" href="kes-logo.jpg" />
-  <meta property="og:title" content="कोल एकता समाज (KES) | Kol Ekta Samaj" />
-  <meta property="og:description" content="संगठन • शिक्षा • रोजगार • सम्मान — कोल एकता समाज का आधिकारिक डिजिटल मंच।" />
   <style>
     :root {
-      --primary: #1e3a8a;
-      --accent: #d97706;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --navy: #0f294a;
+      --saffron: #ea580c;
+      --saffron-grad: linear-gradient(135deg, #0f294a 0%, #1e3a5f 45%, #c2410c 100%);
+      --gold: #f59e0b;
+      --bg: #f4f1ea;
       --text: #1e293b;
       --muted: #64748b;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 82px; }
     header {
-      background: linear-gradient(135deg, var(--primary), #1d4ed8);
-      color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+      background: var(--navy); color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      border-bottom: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
     .site-logo {
-      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
-      border: 2px solid #fbbf24; background: #fff;
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #fbbf24; background: #fff; flex-shrink: 0;
     }
-    header h1 { font-size: 1.1rem; }
-    header p { font-size: 0.72rem; opacity: 0.92; }
-    .lang-btn {
-      background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 11px; border-radius: 6px; font-size: 0.82rem; cursor: pointer;
+    .brand-title { font-size: 1.15rem; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 0.7rem; letter-spacing: 0.5px; color: #cbd5e1; }
+    .sarna-pill {
+      display: inline-block; margin-top: 4px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(251,191,36,0.5); color: #fef3c7; font-size: 0.68rem;
+      padding: 2px 8px; border-radius: 99px; font-weight: 600;
     }
-    .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 4px solid var(--accent);
+    .lang-toggle {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 5px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
-    .card h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
-    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .pillar-box {
-      background: #eff6ff; padding: 11px 8px; border-radius: 8px; text-align: center;
-      font-weight: 600; font-size: 0.85rem; color: var(--primary); cursor: pointer;
-      border: 1px solid #bfdbfe; transition: 0.2s;
+    .container { max-width: 600px; margin: 14px auto; padding: 0 12px; }
+    .hero-card {
+      background: var(--saffron-grad); color: #fff; border-radius: 16px; padding: 20px 16px;
+      text-align: center; box-shadow: 0 6px 18px rgba(15,41,74,0.22); margin-bottom: 14px;
+      border: 1px solid rgba(251,191,36,0.35);
     }
-    .pillar-box.active-pillar { background: var(--primary); color: #fff; }
-    .pillar-detail {
-      margin-top: 10px; padding: 12px; background: #fffbeb; border: 1px solid #fde68a;
-      border-radius: 8px; font-size: 0.88rem; display: none;
+    .hero-card h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+    .hero-card p { font-size: 0.85rem; color: #f1f5f9; margin-bottom: 16px; }
+    .hero-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-join {
+      background: linear-gradient(180deg, #f97316, #ea580c); color: #fff; border: none;
+      padding: 10px 18px; border-radius: 99px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(234,88,12,0.4);
     }
-    .leader-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 6px; border-bottom: 1px solid #e2e8f0; gap: 10px;
+    .btn-login-hero {
+      background: rgba(15,41,74,0.75); color: #fff; border: 1.5px solid #fbbf24;
+      padding: 10px 18px; border-radius: 99px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
     }
-    .leader-item:last-child { border-bottom: none; }
-    .leader-info { display: flex; align-items: center; gap: 12px; }
+    .free-badge {
+      display: inline-block; margin-top: 14px; background: rgba(0,0,0,0.28);
+      padding: 5px 14px; border-radius: 99px; font-size: 0.74rem; color: #fde68a; font-weight: 600;
+    }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-box {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 800; font-size: 0.92rem; color: var(--navy); cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    .sec-heading { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin: 14px 0 10px; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .pillar-item {
+      background: #fff; border-radius: 12px; padding: 10px 4px; text-align: center;
+      border: 1px solid var(--border); border-top: 3px solid var(--navy); cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .pillar-item.orange-top { border-top-color: var(--saffron); }
+    .pillar-icon { font-size: 1.4rem; margin-bottom: 5px; }
+    .pillar-label { font-size: 0.72rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .detail-popup {
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+      padding: 12px; font-size: 0.85rem; margin-bottom: 14px; display: none; line-height: 1.45;
+    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .service-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px;
+      text-align: center; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .service-icon { font-size: 1.45rem; margin-bottom: 5px; }
+    .service-title { font-size: 0.74rem; font-weight: 700; color: var(--navy); }
+    .leader-card {
+      background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 14px;
+      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .leader-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 4px; border-bottom: 1px solid #f1f5f9;
+    }
+    .leader-row:last-child { border-bottom: none; }
+    .leader-left { display: flex; align-items: center; gap: 10px; }
     .leader-dp {
-      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--accent); background: #e2e8f0; flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--saffron); flex-shrink: 0;
     }
-    .leader-avatar-txt {
-      width: 52px; height: 52px; border-radius: 50%; background: var(--primary);
-      color: #fbbf24; font-weight: 700; display: flex; align-items: center;
-      justify-content: center; border: 2px solid var(--accent); flex-shrink: 0;
+    .role-pill {
+      background: #eff6ff; color: var(--navy); font-size: 0.72rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 99px; border: 1px solid #bfdbfe;
     }
-    .role-tag {
-      background: #eff6ff; color: var(--primary); padding: 4px 10px;
-      border-radius: 99px; font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+    .notice-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px;
+      margin-bottom: 14px;
     }
+    .helpline-bar {
+      text-align: center; font-size: 0.78rem; color: var(--navy); padding: 10px;
+      background: #fff; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .card {
+      background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.06); border-top: 3px solid var(--saffron);
+    }
+    .card h2 { font-size: 1.02rem; color: var(--navy); margin-bottom: 10px; }
     input, textarea {
-      width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 0.95rem;
+      width: 100%; padding: 11px; margin: 5px 0 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.92rem;
     }
     button.btn {
-      width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px;
-      border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      width: 100%; background: var(--navy); color: #fff; border: none; padding: 12px;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
     }
-    button.btn-accent { background: var(--accent); }
+    button.btn-accent { background: var(--saffron); }
     button.btn-sm { width: auto; padding: 6px 12px; font-size: 0.8rem; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; }
     .badge-pending { background: #fef3c7; color: #b45309; }
     .badge-verified { background: #dcfce7; color: #15803d; }
     .id-card {
-      background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff;
-      border-radius: 14px; padding: 18px; border: 1.5px solid #fbbf24;
+      background: linear-gradient(135deg, #0f294a, #1e293b); color: #fff;
+      border-radius: 14px; padding: 16px; border: 2px solid #fbbf24;
     }
     .id-head { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px; }
     .id-head img { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid #fbbf24; background: #fff; }
-    .id-card h3 { color: #fbbf24; font-size: 0.98rem; }
     .id-grid { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
     .qr-box { background: #fff; padding: 6px; border-radius: 8px; }
     nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 999;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy);
+      display: flex; justify-content: space-around; padding: 8px 0; z-index: 999;
+      border-top: 2px solid var(--gold);
     }
     nav.bottom-nav button {
-      background: none; border: none; color: var(--muted); font-size: 0.8rem;
-      display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 4px 12px;
+      background: none; border: none; color: #94a3b8; font-size: 0.74rem;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 10px;
     }
-    nav.bottom-nav button.active { color: var(--primary); font-weight: 700; }
+    nav.bottom-nav button.active { color: #fbbf24; font-weight: 700; }
     .section { display: none; }
     .section.active { display: block; }
-    .msg { padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.9rem; display: none; font-weight: 600; }
+    .msg { padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.88rem; display: none; font-weight: 700; }
     .msg.show { display: block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand-wrap">
+  <div class="brand-box">
     <img src="kes-logo.jpg" alt="KES Logo" class="site-logo" />
     <div>
-      <h1 id="appTitle">कोल एकता समाज (KES)</h1>
-      <p id="appSub">संगठन • शिक्षा • रोजगार • सम्मान</p>
+      <div class="brand-title" id="appTitle">कोल एकता समाज</div>
+      <div class="brand-sub" id="appSub">KOL EKTA SAMAJ (KES)</div>
+      <span class="sarna-pill" id="sarnaText">🌿 धर्म: सरना (कोड: 866)</span>
     </div>
   </div>
-  <button type="button" class="lang-btn" id="langBtn">English</button>
+  <button type="button" class="lang-toggle" id="langBtn">हिंदी | EN</button>
 </header>
 
 <div class="container">
   <div id="statusMsg" class="msg"></div>
 
   <div id="sec-home" class="section active">
-    <div class="card">
-      <h2 id="aboutTitle">समाज का परिचय एवं उद्देश्य</h2>
-      <p id="aboutText">कोल एकता समाज (KES) समाज को संगठित करने, शिक्षा और रोजगार के अवसर बढ़ाने तथा पारदर्शी डिजिटल सदस्यता के माध्यम से हर परिवार को सशक्त बनाने के लिए समर्पित है। (विस्तार देखने के लिए नीचे किसी भी स्तंभ पर टैप करें):</p>
-      <div class="pillars">
-        <div class="pillar-box" data-p="unity">🤝 सामाजिक एकता</div>
-        <div class="pillar-box" data-p="edu">📚 शिक्षा एवं युवा</div>
-        <div class="pillar-box" data-p="job">💼 रोजगार एवं कौशल</div>
-        <div class="pillar-box" data-p="women">👩‍👧‍👦 महिला सशक्तिकरण</div>
+    <div class="hero-card">
+      <h2 id="heroTitle">एकता ही हमारी सबसे बड़ी शक्ति है</h2>
+      <p id="heroSub">संगठित समाज, सशक्त समाज | सुख-दुख में साथी</p>
+      <div class="hero-btns">
+        <button type="button" class="btn-join" onclick="goTab('member')">🪪 सदस्य बनें (Join KES)</button>
+        <button type="button" class="btn-login-hero" onclick="goTab('member')">🔒 लॉगिन (Login)</button>
       </div>
-      <div id="pillarDetailBox" class="pillar-detail"></div>
+      <div class="free-badge">⭐ प्रारंभिक सदस्यता: निःशुल्क (Free Membership)</div>
     </div>
 
-    <div class="card">
-      <h2 id="leaderTitle">🏛️ संगठन नेतृत्व एवं मुख्य पदाधिकारी</h2>
-      <div id="leaderList">
-        <div class="leader-item">
-          <div class="leader-info">
-            <img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" />
-            <div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
-          </div>
-          <span class="role-tag">Founder (संस्थापक)</span>
-        </div>
-        <div class="leader-item">
-          <div class="leader-info">
-            <img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" />
-            <div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
-          </div>
-          <span class="role-tag">CEO</span>
-        </div>
+    <div class="stats-row">
+      <div class="stat-box" onclick="goTab('member')">👥 <span>12,500+ सदस्य</span></div>
+      <div class="stat-box" onclick="document.getElementById('leadersSection').scrollIntoView({behavior:'smooth'})">🏛️ <span>पदाधिकारी</span></div>
+    </div>
+
+    <div class="sec-heading">हमारे 4 मुख्य संकल्प / Core Pillars</div>
+    <div class="pillars-grid">
+      <div class="pillar-item" data-info="📚 शिक्षा एवं मार्गदर्शन: समाज के बच्चों और युवाओं को उच्च शिक्षा, छात्रवृत्ति योजनाओं और प्रतियोगी परीक्षाओं हेतु उचित मार्गदर्शन।">
+        <div class="pillar-icon">🎓</div>
+        <div class="pillar-label">शिक्षा एवं मार्गदर्शन</div>
+      </div>
+      <div class="pillar-item orange-top" data-info="🚭 नशा मुक्ति व सुधार: गाँव और समाज को नशा मुक्त बनाने, स्वस्थ जीवनशैली अपनाने और सामाजिक कुरीतियों को दूर करने का अभियान।">
+        <div class="pillar-icon">🚭</div>
+        <div class="pillar-label">नशा मुक्ति व सुधार</div>
+      </div>
+      <div class="pillar-item orange-top" data-info="🤝 सुख-दुख में सहयोग: हर परिवार के सुख-दुख, बीमारी, विवाह या आपातकालीन संकट में समाज का सामूहिक साथ और आर्थिक-सामाजिक मदद।">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-label">सुख-दुख में सहयोग</div>
+      </div>
+      <div class="pillar-item" data-info="👩‍👧‍👦 महिला सशक्तिकरण: महिलाओं को स्वरोजगार, स्वयं सहायता समूह, शिक्षा और सामाजिक नेतृत्व में आगे बढ़ाना।">
+        <div class="pillar-icon">👩</div>
+        <div class="pillar-label">महिला सशक्तिकरण</div>
+      </div>
+    </div>
+    <div id="infoPopup" class="detail-popup"></div>
+
+    <div class="sec-heading">मुख्य सेवाएं व सुविधाएं / Key Services</div>
+    <div class="services-grid">
+      <div class="service-card" data-info="🎓 शिक्षा एवं रोजगार: कौशल प्रशिक्षण (Skill Training) और नौकरी के अवसरों की नियमित जानकारी।">
+        <div class="service-icon">🎓</div>
+        <div class="service-title">शिक्षा एवं रोजगार</div>
+      </div>
+      <div class="service-card" data-info="👩 महिला विंग: महिलाओं के अधिकार, स्वास्थ्य जागरूकता और आत्मनिर्भरता कार्यक्रम।">
+        <div class="service-icon">👩</div>
+        <div class="service-title">महिला विंग</div>
+      </div>
+      <div class="service-card" data-info="⚡ युवा विंग: खेलकूद, नेतृत्व विकास और डिजिटल साक्षरता अभियान।">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">युवा विंग</div>
+      </div>
+      <div class="service-card" data-info="🤝 सहायता व सहयोग: किसी भी सामाजिक या कानूनी सहायता के लिए केंद्रीय व जिला इकाई से संपर्क।">
+        <div class="service-icon">🤝</div>
+        <div class="service-title">सहायता व सहयोग</div>
+      </div>
+      <div class="service-card" onclick="goTab('member')">
+        <div class="service-icon">🪪</div>
+        <div class="service-title">डिजिटल ID कार्ड</div>
+      </div>
+      <div class="service-card" onclick="goTab('notice')">
+        <div class="service-icon">📅</div>
+        <div class="service-title">समाचार एवं कार्यक्रम</div>
       </div>
     </div>
 
-    <div class="card">
-      <h2 id="noticeTitle">📢 आधिकारिक सूचना केंद्र</h2>
-      <div id="noticeList"><p style="color:var(--muted);">आधिकारिक सूचनाएं लोड हो रही हैं...</p></div>
+    <div class="sec-heading" id="leadersSection">🏛️ संगठन नेतृत्व / पदाधिकारी</div>
+    <div class="leader-card" id="leaderList">
+      <div class="leader-row">
+        <div class="leader-left">
+          <img src="IMG-20261230-WA3176.jpg" alt="Rajesh Kol" class="leader-dp" />
+          <div><strong>राजेश कोल (Rajesh Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
+        </div>
+        <span class="role-pill">Founder (संस्थापक)</span>
+      </div>
+      <div class="leader-row">
+        <div class="leader-left">
+          <img src="IMG-20261229-WA4511.jpg" alt="Ranjit Kol" class="leader-dp" />
+          <div><strong>रंजीत कोल (Ranjit Kol)</strong><br><small style="color:var(--muted);">केंद्रीय इकाई</small></div>
+        </div>
+        <span class="role-pill">CEO</span>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>विशेष विंग एवं सहायता</h2>
-      <p>• <b>महिला एवं युवा विंग:</b> नेतृत्व और छात्रवृत्ति मार्गदर्शन।<br>• <b>सहायता केंद्र:</b> आपातकालीन व सामाजिक सहयोग हेतु जिला इकाई से संपर्क।</p>
+    <div class="sec-heading">🔔 सूचना केंद्र / Notice Board</div>
+    <div class="notice-box" id="homeNoticePreview">
+      <strong>🔔 KES डिजिटल सदस्यता अभियान एवं ऑनलाइन सत्यापन प्रक्रिया जारी।</strong>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">अपनी प्रोफ़ाइल पूरी करें और डिजिटल पहचान पत्र प्राप्त करें।</p>
+    </div>
+
+    <div class="helpline-bar">
+      ✉️ Email: <strong>kolektasamaj@gmail.com</strong> &nbsp;|&nbsp; 📞 हेल्पलाइन एवं सहायता केंद्र
     </div>
   </div>
 
   <div id="sec-member" class="section">
     <div id="authForms">
       <div class="card">
-        <h2>नया सदस्य पंजीकरण</h2>
+        <h2>🪪 नया सदस्य पंजीकरण (Join KES)</h2>
         <input type="text" id="regName" placeholder="पूरा नाम / Full Name" />
         <input type="text" id="regDistrict" placeholder="जिला एवं प्रखंड / District & Block" />
         <input type="tel" id="regPhone" placeholder="मोबाइल नंबर (केवल एडमिन सत्यापन हेतु)" />
         <input type="email" id="regEmail" placeholder="ईमेल / Email" />
         <input type="password" id="regPass" placeholder="पासवर्ड बनाएं (कम से कम 6 अक्षर)" />
-        <button type="button" class="btn" id="regBtn">आवेदन जमा करें</button>
+        <button type="button" class="btn btn-accent" id="regBtn">आवेदन जमा करें</button>
       </div>
 
       <div class="card">
-        <h2>सदस्य / पदाधिकारी लॉगिन</h2>
+        <h2>🔒 सदस्य / पदाधिकारी लॉगिन</h2>
         <input type="email" id="loginEmail" placeholder="ईमेल / Email" />
         <input type="password" id="loginPass" placeholder="पासवर्ड / Password" />
-        <button type="button" class="btn btn-accent" id="loginBtn">लॉगिन करें</button>
+        <button type="button" class="btn" id="loginBtn">लॉगिन करें</button>
       </div>
     </div>
 
@@ -201,8 +300,8 @@
             <div class="id-head">
               <img src="kes-logo.jpg" alt="KES Logo" />
               <div>
-                <h3>कोल एकता समाज (KES)</h3>
-                <p style="font-size:0.75rem; opacity:0.9;">आधिकारिक सत्यापित डिजिटल पहचान पत्र</p>
+                <h3 style="color:#fbbf24; font-size:0.98rem;">कोल एकता समाज (KES)</h3>
+                <p style="font-size:0.72rem; color:#fde68a;">धर्म: सरना (कोड: 866) • सत्यापित सदस्य</p>
               </div>
             </div>
             <div class="id-grid">
@@ -222,18 +321,25 @@
     </div>
   </div>
 
+  <div id="sec-notice" class="section">
+    <div class="card">
+      <h2>🔔 आधिकारिक सूचना केंद्र / Notice Board</h2>
+      <div id="noticeList"><p style="color:var(--muted);">आधिकारिक सूचनाएं लोड हो रही हैं...</p></div>
+    </div>
+  </div>
+
   <div id="sec-admin" class="section">
     <div class="card">
       <h2>🛡️ लंबित (Pending) सदस्यता सत्यापन</h2>
-      <div id="pendingList">केवल अधिकृत पदाधिकारी ही आवेदन देख सकते हैं।</div>
+      <div id="pendingList">केवल अधिकृत पदाधिकारी (Founder / CEO) ही आवेदन देख सकते हैं।</div>
     </div>
 
     <div class="card">
-      <h2>🏛️ पदाधिकारी / मुख्य सदस्य जोड़ें</h2>
+      <h2>🏛️ नया पदाधिकारी / सदस्य जोड़ें</h2>
       <input type="text" id="leaderNameInput" placeholder="पदाधिकारी / सदस्य का पूरा नाम" />
-      <input type="text" id="leaderRoleInput" placeholder="पद (जैसे: अध्यक्ष, सचिव, कोषाध्यक्ष, सदस्य)" />
+      <input type="text" id="leaderRoleInput" placeholder="पद (जैसे: अध्यक्ष, सचिव, कोषाध्यक्ष)" />
       <input type="text" id="leaderAreaInput" placeholder="क्षेत्र / जिला (वैकल्पिक)" />
-      <button type="button" class="btn btn-accent" id="addLeaderBtn">नेतृत्व सूची में जोड़ें</button>
+      <button type="button" class="btn btn-accent" id="addLeaderBtn">पदाधिकारी सूची में जोड़ें</button>
     </div>
 
     <div class="card">
@@ -246,36 +352,12 @@
 </div>
 
 <nav class="bottom-nav">
-  <button type="button" class="active" data-tab="home">🏠<span>होम</span></button>
-  <button type="button" data-tab="member">🪪<span>सदस्यता / कार्ड</span></button>
-  <button type="button" data-tab="admin">🛡️<span>एडमिन</span></button>
+  <button type="button" class="active" data-tab="home">🏠<span>मुख्य पृष्ठ</span></button>
+  <button type="button" data-tab="member">🪪<span>मेरा कार्ड</span></button>
+  <button type="button" data-tab="notice">🔔<span>सूचना केंद्र</span></button>
+  <button type="button" data-tab="admin">👤<span>मेरी प्रोफ़ाइल</span></button>
 </nav>
 
-<script>
-  var currentLang = 'hi';
-  var pillarTexts = {
-    unity: "🤝 <b>सामाजिक एकता:</b> गाँव, प्रखंड और जिला स्तर पर समाज के परिवारों को एक मंच पर लाना, आपसी भाईचारा बढ़ाना और सामाजिक विवादों का शांतिपूर्ण समाधान करना।",
-    edu: "📚 <b>शिक्षा एवं युवा:</b> छात्रों के लिए करियर मार्गदर्शन, छात्रवृत्ति योजनाओं की जानकारी, प्रतियोगी परीक्षाओं की तैयारी में सहयोग और युवा नेतृत्व तैयार करना।",
-    job: "💼 <b>रोजगार एवं कौशल:</b> युवाओं को कौशल प्रशिक्षण (Skill Training), सरकारी व निजी नौकरी के अवसरों की सूचना और स्वरोजगार योजनाओं से जोड़ना।",
-    women: "👩‍👧‍👦 <b>महिला सशक्तिकरण:</b> महिलाओं को स्वयं सहायता समूहों (SHG), शिक्षा, स्वास्थ्य जागरूकता और संगठन के निर्णय लेने में बराबर की भागीदारी देना।"
-  };
-
-  function showMsg(text) {
-    var el = document.getElementById('statusMsg');
-    el.textContent = text;
-    el.classList.add('show');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(function() { el.classList.remove('show'); }, 6000);
-  }
-
-  document.querySelectorAll('.pillar-box').forEach(function(box) {
-    box.addEventListener('click', function() {
-      document.querySelectorAll('.pillar-box').forEach(function(b) { b.classList.remove('active-pillar'); });
-      box.classList.add('active-pillar');
-      <script src="app.js"></script>
-</body>
-</html>
-</nav>
 <script src="app.js"></script>
 </body>
 </html>
