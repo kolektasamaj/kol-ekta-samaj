@@ -1,10 +1,23 @@
 
+/* ==========================================
+   KOL EKTA SAMAJ (KES) - APP.JS
+   ========================================== */
+
 var currentLang = 'hi';
 var currentUserData = null;
 var auth = null;
 var db = null;
 var firebaseReady = false;
-var firebaseStarting = false;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8aLjhEtVPiuKnzyQmK3blvhCTxlLFuAU",
+  authDomain: "kol-ekta-samaj.firebaseapp.com",
+  projectId: "kol-ekta-samaj",
+  storageBucket: "kol-ekta-samaj.firebasestorage.app",
+  messagingSenderId: "778482211697",
+  appId: "1:778482211697:web:b0809f5b7bd68cc19a34d0",
+  measurementId: "G-8G4RFYHWXS"
+};
 
 function byId(id) {
   return document.getElementById(id);
@@ -13,342 +26,371 @@ function byId(id) {
 function showMsg(message) {
   var el = byId('statusMsg');
   if (!el) return;
-  el.textContent = String(message || '');
+  el.textContent = message;
   el.classList.add('show');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  window.setTimeout(function () {
+  setTimeout(function () {
     el.classList.remove('show');
   }, 6000);
 }
 
-function setButtonBusy(button, busy, busyText) {
+function setBusy(button, busy, message) {
   if (!button) return;
   if (busy) {
-    button.dataset.originalText = button.textContent;
+    button.dataset.oldText = button.textContent;
     button.disabled = true;
-    button.textContent = busyText || 'कृपया प्रतीक्षा करें...';
+    button.textContent = message || 'कृपया प्रतीक्षा करें...';
   } else {
     button.disabled = false;
-    if (button.dataset.originalText) {
-      button.textContent = button.dataset.originalText;
-      delete button.dataset.originalText;
-    }
+    button.textContent = button.dataset.oldText || button.textContent;
+    delete button.dataset.oldText;
   }
 }
 
 function escapeHtml(value) {
-  return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+  return String(value || '').replace(/[&<>"']/g, function (c) {
     return {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[ch];
+      '&': '&amp;', '<': '&lt;', '>': '&gt;',
+      '"': '&quot;', "'": '&#39;'
+    }[c];
   });
 }
-
-function safeImageUrl(value) {
-  if (typeof value !== 'string') return '';
-  if (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(value)) return value;
-  try {
-    var url = new URL(value, window.location.href);
-    if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
-  } catch (e) {}
-  return '';
-}
-
-window.toggleLeaders = function () {
-  var box = byId('leaderList');
-  if (!box) return;
-  box.style.display = box.style.display === 'block' ? 'none' : 'block';
-};
-
-window.goTab = function (tabName) {
-  document.querySelectorAll('.section').forEach(function (section) {
-    section.classList.remove('active');
-  });
-  document.querySelectorAll('.bottom-nav button').forEach(function (button) {
-    button.classList.remove('active');
-  });
-
-  var section = byId('sec-' + tabName);
-  if (section) section.classList.add('active');
-
-  var navButton = document.querySelector('.bottom-nav button[data-tab="' + tabName + '"]');
-  if (navButton) navButton.classList.add('active');
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
 
 function makeMemberKey(name, phone) {
-  var cleanName = String(name || '').trim().toLowerCase()
+  var clean = String(name).trim().toLowerCase()
     .replace(/[^a-z0-9\u0900-\u097F]/g, '');
   var hex = '';
-  for (var i = 0; i < cleanName.length; i++) {
-    hex += cleanName.charCodeAt(i).toString(16);
+  for (var i = 0; i < clean.length; i++) {
+    hex += clean.charCodeAt(i).toString(16);
   }
   return (hex || 'user') + '_' + phone + '@kes.in';
 }
 
-function loadScript(src) {
-  return new Promise(function (resolve, reject) {
-    var script = document.createElement('script');
-    script.src = src;
-    script.async = true;
-    script.onload = resolve;
-    script.onerror = function () {
-      reject(new Error('Firebase की लाइब्रेरी लोड नहीं हो सकी। इंटरनेट कनेक्शन जाँचें।'));
-    };
-    document.head.appendChild(script);
+window.goTab = function (tab) {
+  document.querySelectorAll('.section').forEach(function (el) {
+    el.classList.remove('active');
   });
-}
+  document.querySelectorAll('.bottom-nav button').forEach(function (el) {
+    el.classList.remove('active');
+  });
 
-function compressImageFile(file, callback) {
-  if (!file) return callback(null, null);
-  if (!file.type || file.type.indexOf('image/') !== 0) {
-    return callback(null, new Error('कृपया सही इमेज फ़ाइल चुनें।'));
-  }
+  var section = byId('sec-' + tab);
+  if (section) section.classList.add('active');
 
-  var reader = new FileReader();
-  reader.onerror = function () {
-    callback(null, new Error('फ़ोटो पढ़ी नहीं जा सकी।'));
-  };
-  reader.onload = function (event) {
-    var img = new Image();
-    img.onerror = function () {
-      callback(null, new Error('यह फ़ोटो खोली नहीं जा सकी।'));
-    };
-    img.onload = function () {
-      var canvas = document.createElement('canvas');
-      var maxW = 600;
-      var scale = img.width > maxW ? maxW / img.width : 1;
-      canvas.width = Math.max(1, Math.round(img.width * scale));
-      canvas.height = Math.max(1, Math.round(img.height * scale));
-      var context = canvas.getContext('2d');
-      if (!context) return callback(null, new Error('फ़ोटो प्रोसेस नहीं हो सकी।'));
-      context.drawImage(img, 0, 0, canvas.width, canvas.height);
-      var data = canvas.toDataURL('image/jpeg', 0.58);
-      if (data.length > 850000) {
-        return callback(null, new Error('फ़ोटो अभी भी बड़ी है। कृपया छोटी फ़ोटो चुनें।'));
-      }
-      callback(data, null);
-    };
-    img.src = event.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+  var button = document.querySelector(
+    '.bottom-nav button[data-tab="' + tab + '"]'
+  );
+  if (button) button.classList.add('active');
 
-function setSignedOutView() {
-  var forms = byId('authForms');
-  var dashboard = byId('memberDashboard');
-  if (forms) forms.style.display = 'block';
-  if (dashboard) dashboard.style.display = 'none';
-  var adminNav = document.querySelector('.bottom-nav button[data-tab="admin"]');
-  if (adminNav) adminNav.querySelector('span').textContent = 'मेरी प्रोफ़ाइल';
-}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.toggleLeaders = function () {
+  var box = byId('leaderList');
+  if (!box) return;
+  box.style.display =
+    box.style.display === 'block' ? 'none' : 'block';
+};
 
 function updateDashboard(data) {
-  currentUserData = data;
-  var welcome = byId('welcomeUser');
-  var badge = byId('userStatusBadge');
-  var cardBox = byId('digitalCardBox');
+  currentUserData = data || {};
 
-  if (welcome) welcome.textContent = 'नमस्ते, ' + (data.name || 'सदस्य') + ' (' + (data.district || '') + ')';
+  if (byId('authForms')) byId('authForms').style.display = 'none';
+  if (byId('memberDashboard')) byId('memberDashboard').style.display = 'block';
+
+  if (byId('welcomeUser')) {
+    byId('welcomeUser').textContent =
+      'नमस्ते, ' + (data.name || 'सदस्य') +
+      ' (' + (data.district || '') + ')';
+  }
+
+  var badge = byId('userStatusBadge');
+  var card = byId('digitalCardBox');
 
   if (data.status === 'verified') {
     if (badge) {
-      badge.textContent = 'Verified ✓ (' + String(data.role || 'member').toUpperCase() + ')';
+      badge.textContent = 'Verified ✓';
       badge.className = 'badge badge-verified';
     }
-    if (cardBox) cardBox.style.display = 'block';
+    if (card) card.style.display = 'block';
+
     if (byId('cardName')) byId('cardName').textContent = data.name || '';
     if (byId('cardDistrict')) byId('cardDistrict').textContent = data.district || '';
     if (byId('cardId')) byId('cardId').textContent = data.memberId || '';
 
-    var verifyUrl = encodeURIComponent(
-      window.location.origin + window.location.pathname + '?verify=' + encodeURIComponent(data.memberId || '')
-    );
     if (byId('cardQr')) {
-      byId('cardQr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + verifyUrl;
+      var url = window.location.origin + window.location.pathname +
+        '?verify=' + encodeURIComponent(data.memberId || '');
+      byId('cardQr').src =
+        'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' +
+        encodeURIComponent(url);
     }
   } else {
     if (badge) {
       badge.textContent = 'Pending (सत्यापन लंबित)';
       badge.className = 'badge badge-pending';
     }
-    if (cardBox) cardBox.style.display = 'none';
+    if (card) card.style.display = 'none';
   }
 
-  var isAdmin = data.role === 'founder' || data.role === 'ceo';
-  var adminNav = document.querySelector('.bottom-nav button[data-tab="admin"]');
-  if (adminNav && isAdmin) adminNav.querySelector('span').textContent = 'Admin';
-  if (isAdmin) loadPendingUsers();
+  var admin = data.role === 'founder' || data.role === 'ceo';
+  var nav = document.querySelector('.bottom-nav button[data-tab="admin"]');
+  if (nav) {
+    var span = nav.querySelector('span');
+    if (span) span.textContent = admin ? 'Admin' : 'मेरी प्रोफ़ाइल';
+  }
+
+  if (admin) loadPendingUsers();
 }
 
-function updateLiveMemberCount() {
-  var element = byId('memberCountText');
-  if (!element || !db) return;
-  db.collection('users').where('status', '==', 'verified').get()
-    .then(function (snapshot) {
-      element.textContent = snapshot.size + ' सदस्य';
+function setSignedOut() {
+  currentUserData = null;
+  if (byId('authForms')) byId('authForms').style.display = 'block';
+  if (byId('memberDashboard')) byId('memberDashboard').style.display = 'none';
+
+  var nav = document.querySelector('.bottom-nav button[data-tab="admin"]');
+  if (nav && nav.querySelector('span')) {
+    nav.querySelector('span').textContent = 'मेरी प्रोफ़ाइल';
+  }
+}
+
+function updateMemberCount() {
+  if (!db || !byId('memberCountText')) return;
+
+  db.collection('users')
+    .where('status', '==', 'verified')
+    .get()
+    .then(function (snap) {
+      byId('memberCountText').textContent = snap.size + ' सदस्य';
     })
     .catch(function () {
-      element.textContent = 'सदस्य';
+      byId('memberCountText').textContent = 'सदस्य';
     });
 }
 
 function loadLeaders() {
-  var box = byId('leaderList');
-  if (!box || !db) return;
+  if (!db) return;
 
-  db.collection('office_bearers').orderBy('createdAt', 'asc').get()
-    .then(function (snapshot) {
+  var box = byId('leaderList');
+  if (!box) return;
+
+  db.collection('office_bearers')
+    .orderBy('createdAt', 'asc')
+    .get()
+    .then(function (snap) {
       var html = '';
-      snapshot.forEach(function (doc) {
-        var leader = doc.data() || {};
+      snap.forEach(function (doc) {
+        var x = doc.data() || {};
         html += '<div class="leader-row">' +
           '<div class="leader-left">' +
-          '<img src="kes-logo.jpg" alt="Leader" class="leader-dp" />' +
-          '<div><strong>' + escapeHtml(leader.name || '') + '</strong><br />' +
-          '<small style="color:var(--muted);">' + escapeHtml(leader.area || 'केंद्रीय इकाई') + '</small></div>' +
-          '</div><span class="role-pill">' + escapeHtml(leader.role || 'पदाधिकारी') + '</span></div>';
+          '<img src="kes-logo.jpg" class="leader-dp" alt="Leader">' +
+          '<div><strong>' + escapeHtml(x.name) + '</strong><br>' +
+          '<small>' + escapeHtml(x.area || 'केंद्रीय इकाई') + '</small></div>' +
+          '</div><span class="role-pill">' +
+          escapeHtml(x.role || 'पदाधिकारी') + '</span></div>';
       });
-      if (!html) {
-        html = '<p style="padding:8px;">अतिरिक्त पदाधिकारी की जानकारी अभी उपलब्ध नहीं है।</p>';
-      }
-      box.innerHTML = html;
+
+      if (html) box.insertAdjacentHTML('beforeend', html);
     })
-    .catch(function () {});
+    .catch(function (e) {
+      console.error('Leaders:', e);
+    });
 }
 
 function loadNotices() {
-  var list = byId('noticeList');
-  var homeBox = byId('homeNoticePreview');
-  if (!list || !db) return;
+  if (!db) return;
 
-  db.collection('notifications').orderBy('createdAt', 'desc').limit(50).get()
-    .then(function (snapshot) {
-      if (snapshot.empty) {
+  var list = byId('noticeList');
+  if (!list) return;
+
+  db.collection('notifications')
+    .orderBy('createdAt', 'desc')
+    .limit(50)
+    .get()
+    .then(function (snap) {
+      list.innerHTML = '';
+
+      if (snap.empty) {
         list.textContent = 'अभी कोई नई सूचना नहीं है।';
         return;
       }
 
-      list.innerHTML = '';
       var first = true;
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        var item = document.createElement('div');
+        item.style.cssText =
+          'border-bottom:1px solid #e2e8f0;padding:12px 0;';
 
-      snapshot.forEach(function (doc) {
-        var data = doc.data() || {};
-        var title = escapeHtml(data.title || 'सूचना');
-        var body = escapeHtml(data.body || '');
-        var author = escapeHtml(data.author || '');
-        var photo = safeImageUrl(data.photo);
-        var authorHtml = author
-          ? '<div style="font-size:0.74rem;color:#ea580c;font-weight:700;margin-top:2px;">पोस्टकर्ता: ' + author + '</div>'
-          : '';
-        var imageHtml = photo
-          ? '<img src="' + escapeHtml(photo) + '" alt="Notice" class="notice-img" loading="lazy" />'
-          : '';
+        var title = document.createElement('strong');
+        title.textContent = d.title || 'सूचना';
 
-        if (first && homeBox) {
-          homeBox.innerHTML = '<strong>🔔 ' + title + '</strong>' + authorHtml +
-            '<p style="font-size:0.82rem;margin-top:4px;">' + body + '</p>' + imageHtml;
-          first = false;
+        var body = document.createElement('p');
+        body.style.whiteSpace = 'pre-wrap';
+        body.textContent = d.body || '';
+
+        item.appendChild(title);
+        item.appendChild(body);
+
+        if (d.photo && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(d.photo)) {
+          var img = document.createElement('img');
+          img.src = d.photo;
+          img.className = 'notice-img';
+          item.appendChild(img);
         }
 
-        var item = document.createElement('div');
-        item.style.cssText = 'border-bottom:1px solid #e2e8f0;padding:12px 0;';
-        item.innerHTML = '<strong>' + title + '</strong>' + authorHtml +
-          '<p style="font-size:0.85rem;margin-top:4px;white-space:pre-wrap;">' + body + '</p>' + imageHtml;
         list.appendChild(item);
+
+        if (first && byId('homeNoticePreview')) {
+          byId('homeNoticePreview').textContent =
+            (d.title || 'सूचना') + ' — ' + (d.body || '');
+          first = false;
+        }
       });
     })
-    .catch(function () {
-      list.textContent = 'सूचनाएँ लोड नहीं हो सकीं। कुछ समय बाद फिर कोशिश करें।';
+    .catch(function (e) {
+      console.error('Notices:', e);
+      list.textContent = 'सूचनाएँ लोड नहीं हो सकीं।';
     });
 }
 
 function loadPendingUsers() {
   var box = byId('pendingList');
-  if (!box || !db || !currentUserData ||
-      (currentUserData.role !== 'founder' && currentUserData.role !== 'ceo')) {
-    if (box) box.textContent = 'केवल अधिकृत पदाधिकारी (Founder / CEO) ही आवेदन देख सकते हैं।';
+  if (!box || !db) return;
+
+  if (!currentUserData ||
+      !['founder', 'ceo'].includes(currentUserData.role)) {
+    box.textContent =
+      'केवल अधिकृत Founder / CEO ही आवेदन देख सकते हैं।';
     return;
   }
 
-  box.textContent = 'लंबित आवेदन लोड हो रहे हैं...';
-  db.collection('users').where('status', '==', 'pending').get()
-    .then(function (snapshot) {
-      if (snapshot.empty) {
-        box.textContent = 'कोई भी आवेदन लंबित (Pending) नहीं है।';
+  box.textContent = 'आवेदन लोड हो रहे हैं...';
+
+  db.collection('users')
+    .where('status', '==', 'pending')
+    .get()
+    .then(function (snap) {
+      box.innerHTML = '';
+
+      if (snap.empty) {
+        box.textContent = 'कोई आवेदन लंबित नहीं है।';
         return;
       }
 
-      box.innerHTML = '';
-      snapshot.forEach(function (doc) {
-        var user = doc.data() || {};
+      snap.forEach(function (doc) {
+        var u = doc.data() || {};
         var item = document.createElement('div');
-        item.style.cssText = 'border:1px solid #e2e8f0;padding:10px;border-radius:8px;margin-bottom:8px;';
+        item.style.cssText =
+          'border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px;';
 
-        var details = document.createElement('div');
-        details.textContent = (user.name || 'नाम उपलब्ध नहीं') + ' (' + (user.district || '') + ')';
-        var small = document.createElement('small');
-        small.textContent = 'ID: ' + (user.memberId || '-') + ' | फ़ोन: ' + (user.phone || '-');
+        var details = document.createElement('p');
+        details.textContent =
+          (u.name || '') + ' | ' + (u.district || '') +
+          ' | मोबाइल: ' + (u.phone || '');
 
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'btn btn-sm';
-        button.style.cssText = 'margin-top:6px;background:#15803d;';
-        button.textContent = '✓ Verify करें';
-        button.addEventListener('click', function () {
-          verifyUser(doc.id, user.memberId, user.name, user.district, button);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm';
+        btn.textContent = '✓ Verify करें';
+
+        btn.addEventListener('click', function () {
+          verifyUser(doc.id, u, btn);
         });
 
         item.appendChild(details);
-        item.appendChild(document.createElement('br'));
-        item.appendChild(small);
-        item.appendChild(document.createElement('br'));
-        item.appendChild(button);
+        item.appendChild(btn);
         box.appendChild(item);
       });
     })
-    .catch(function () {
-      box.textContent = 'आवेदन नहीं खुल सके। Firebase Security Rules में Founder/CEO की अनुमति जाँचें।';
+    .catch(function (e) {
+      console.error('Pending users:', e);
+      box.textContent = 'आवेदन नहीं खुल सके। Rules जाँचें।';
     });
 }
 
-function verifyUser(uid, memberId, name, district, button) {
+function verifyUser(uid, user, button) {
   if (!currentUserData ||
-      (currentUserData.role !== 'founder' && currentUserData.role !== 'ceo')) {
-    return showMsg('यह काम केवल अधिकृत Founder या CEO कर सकते हैं।');
+      !['founder', 'ceo'].includes(currentUserData.role)) {
+    return showMsg('केवल Founder / CEO सत्यापन कर सकते हैं।');
   }
 
-  setButtonBusy(button, true, 'Verify हो रहा है...');
-  db.collection('users').doc(uid).update({ status: 'verified' })
+  setBusy(button, true, 'Verify हो रहा है...');
+
+  db.collection('users').doc(uid)
+    .update({ status: 'verified' })
     .then(function () {
-      return db.collection('public_verifications').doc(memberId).set({
-        name: name || '',
-        district: district || '',
-        memberId: memberId || '',
-        status: 'verified'
-      });
+      return db.collection('public_verifications')
+        .doc(user.memberId)
+        .set({
+          name: user.name || '',
+          district: user.district || '',
+          memberId: user.memberId || '',
+          status: 'verified'
+        });
     })
     .then(function () {
-      showMsg('सदस्य सफलतापूर्वक Verified हो गया है।');
+      showMsg('सदस्य Verified हो गया!');
       loadPendingUsers();
-      updateLiveMemberCount();
+      updateMemberCount();
     })
-    .catch(function (error) {
-      setButtonBusy(button, false);
-      showMsg('सत्यापन नहीं हो सका: ' + (error.message || 'अनुमति जाँचें।'));
+    .catch(function (e) {
+      showMsg('सत्यापन नहीं हुआ: ' + e.message);
+      setBusy(button, false);
     });
 }
-window.verifyUser = verifyUser;
+
+function compressPhoto(file) {
+  return new Promise(function (resolve, reject) {
+    if (!file) return resolve(null);
+
+    if (!file.type.startsWith('image/')) {
+      return reject(new Error('सही फोटो चुनें।'));
+    }
+
+    var reader = new FileReader();
+
+    reader.onerror = function () {
+      reject(new Error('फोटो पढ़ी नहीं जा सकी।'));
+    };
+
+    reader.onload = function (event) {
+      var img = new Image();
+
+      img.onerror = function () {
+        reject(new Error('फोटो खुल नहीं सकी।'));
+      };
+
+      img.onload = function () {
+        var canvas = document.createElement('canvas');
+        var scale = Math.min(1, 600 / img.width);
+
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        var data = canvas.toDataURL('image/jpeg', 0.55);
+
+        if (data.length > 850000) {
+          return reject(new Error('फोटो बहुत बड़ी है। छोटी फोटो चुनें।'));
+        }
+
+        resolve(data);
+      };
+
+      img.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
 
 function bindEvents() {
-  document.querySelectorAll('.bottom-nav button').forEach(function (button) {
-    button.addEventListener('click', function () {
-      window.goTab(button.getAttribute('data-tab'));
+  document.querySelectorAll('.bottom-nav button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      window.goTab(btn.getAttribute('data-tab'));
     });
   });
 
@@ -356,63 +398,36 @@ function bindEvents() {
     card.addEventListener('click', function () {
       var popup = byId('infoPopup');
       if (!popup) return;
-      popup.textContent = card.getAttribute('data-info') || '';
+      popup.textContent = card.getAttribute('data-info');
       popup.style.display = 'block';
-      popup.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
 
-  var langButton = byId('langBtn');
-  if (langButton) {
-    langButton.addEventListener('click', function () {
+  if (byId('langBtn')) {
+    byId('langBtn').addEventListener('click', function () {
       currentLang = currentLang === 'hi' ? 'en' : 'hi';
-      if (byId('appTitle')) byId('appTitle').textContent =
-        currentLang === 'hi' ? 'कोल एकता समाज' : 'KOL EKTA SAMAJ';
-      if (byId('sarnaText')) byId('sarnaText').textContent =
-        currentLang === 'hi' ? '🌿 धर्म: सरना (कोड: 866)' : '🌿 Religion: Sarna (Code: 866)';
-      if (byId('heroTitle')) byId('heroTitle').textContent =
-        currentLang === 'hi' ? 'एकता ही हमारी सबसे बड़ी शक्ति है' : 'Unity Is Our Greatest Strength';
-      if (byId('heroSub')) byId('heroSub').textContent =
-        currentLang === 'hi' ? 'संगठित समाज, सशक्त समाज | सुख-दुख में साथी' : 'United Community, Empowered Community';
-    });
-  }
 
-  var addLeaderButton = byId('addLeaderBtn');
-  if (addLeaderButton) {
-    addLeaderButton.addEventListener('click', function () {
-      if (!currentUserData ||
-          (currentUserData.role !== 'founder' && currentUserData.role !== 'ceo')) {
-        return showMsg('केवल अधिकृत Founder या CEO ही पदाधिकारी जोड़ सकते हैं।');
+      if (byId('appTitle')) {
+        byId('appTitle').textContent =
+          currentLang === 'hi' ? 'कोल एकता समाज' : 'KOL EKTA SAMAJ';
       }
-
-      var name = byId('leaderNameInput').value.trim();
-      var role = byId('leaderRoleInput').value.trim();
-      var area = byId('leaderAreaInput').value.trim();
-      if (!name || !role) return showMsg('कृपया नाम और पद दोनों लिखें।');
-
-      setButtonBusy(addLeaderButton, true, 'जोड़ा जा रहा है...');
-      db.collection('office_bearers').add({
-        name: name,
-        role: role,
-        area: area,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      }).then(function () {
-        byId('leaderNameInput').value = '';
-        byId('leaderRoleInput').value = '';
-        byId('leaderAreaInput').value = '';
-        showMsg('पदाधिकारी सफलतापूर्वक जोड़ दिया गया!');
-        loadLeaders();
-      }).catch(function (error) {
-        showMsg('पदाधिकारी नहीं जुड़ सके: ' + (error.message || 'अनुमति जाँचें।'));
-      }).finally(function () {
-        setButtonBusy(addLeaderButton, false);
-      });
+      if (byId('sarnaText')) {
+        byId('sarnaText').textContent =
+          currentLang === 'hi'
+            ? '🌿 धर्म: सरना (कोड: 866)'
+            : '🌿 Religion: Sarna (Code: 866)';
+      }
+      if (byId('heroTitle')) {
+        byId('heroTitle').textContent =
+          currentLang === 'hi'
+            ? 'एकता ही हमारी सबसे बड़ी शक्ति है'
+            : 'Unity Is Our Greatest Strength';
+      }
     });
   }
 
-  var registerButton = byId('regBtn');
-  if (registerButton) {
-    registerButton.addEventListener('click', function () {
+  if (byId('regBtn')) {
+    byId('regBtn').addEventListener('click', function () {
       var name = byId('regName').value.trim();
       var village = byId('regVillage').value.trim();
       var block = byId('regBlock').value.trim();
@@ -420,134 +435,270 @@ function bindEvents() {
       var phone = byId('regPhone').value.replace(/\D/g, '');
       var password = byId('regPass').value;
 
-      if (!name || !village || !block || !district || phone.length !== 10 || password.length < 6) {
-        return showMsg('कृपया नाम, गाँव, प्रखंड, जिला, सही 10 अंकों का मोबाइल नंबर और कम से कम 6 अक्षर का पासवर्ड भरें।');
+      if (!name || !village || !block || !district ||
+          phone.length !== 10 || password.length < 6) {
+        return showMsg('सभी जानकारी भरें। मोबाइल 10 अंक और पासवर्ड कम से कम 6 अक्षर का हो।');
       }
 
-      var fullAddress = 'ग्राम: ' + village + ', प्रखंड: ' + block + ', जिला: ' + district;
-      var emailKey = makeMemberKey(name, phone);
+      var email = makeMemberKey(name, phone);
       var memberId = 'KES-' + Math.floor(100000 + Math.random() * 900000);
+      var button = byId('regBtn');
 
-      setButtonBusy(registerButton, true, 'आवेदन जमा हो रहा है...');
-      showMsg('आवेदन जमा किया जा रहा है, कृपया प्रतीक्षा करें...');
+      setBusy(button, true, 'आवेदन जमा हो रहा है...');
 
-      // हर नया पंजीकरण Pending होगा। नाम से Founder/CEO अधिकार नहीं मिलेंगे।
-      auth.createUserWithEmailAndPassword(emailKey, password)
+      auth.createUserWithEmailAndPassword(email, password)
         .then(function (credential) {
           return db.collection('users').doc(credential.user.uid).set({
             name: name,
             village: village,
             block: block,
-            district: fullAddress,
+            district: 'ग्राम: ' + village + ', प्रखंड: ' + block + ', जिला: ' + district,
             phone: phone,
-            authKey: emailKey,
+            authKey: email,
             role: 'member',
             status: 'pending',
             memberId: memberId,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          }).then(function () {
-            showMsg('पंजीकरण सफल! Founder/CEO द्वारा सत्यापन के बाद आपका डिजिटल ID कार्ड सक्रिय होगा।');
-          }).catch(function (error) {
-            return credential.user.delete().catch(function () {}).then(function () {
-              throw error;
-            });
           });
         })
-        .catch(function (error) {
-          if (error && error.code === 'auth/email-already-in-use') {
-            showMsg('इस नाम और मोबाइल नंबर से खाता पहले से बना है—कृपया लॉगिन करें।');
-          } else {
-            showMsg('पंजीकरण नहीं हो सका: ' + (error.message || 'कृपया फिर कोशिश करें।'));
-          }
+        .then(function () {
+          showMsg('पंजीकरण सफल! आपका आवेदन Pending है।');
+        })
+        .catch(function (e) {
+          showMsg('पंजीकरण नहीं हुआ: ' + e.message);
         })
         .finally(function () {
-          setButtonBusy(registerButton, false);
+          setBusy(button, false);
         });
     });
   }
 
-  var loginButton = byId('loginBtn');
-  if (loginButton) {
-    loginButton.addEventListener('click', function () {
+  if (byId('loginBtn')) {
+    byId('loginBtn').addEventListener('click', function () {
       var phone = byId('loginPhone').value.replace(/\D/g, '');
       var password = byId('loginPass').value;
+      var button = byId('loginBtn');
+
       if (phone.length !== 10 || !password) {
-        return showMsg('कृपया 10 अंकों का मोबाइल नंबर और पासवर्ड डालें।');
+        return showMsg('मोबाइल नंबर और पासवर्ड भरें।');
       }
 
-      setButtonBusy(loginButton, true, 'लॉगिन हो रहा है...');
-      showMsg('खाता जाँचा जा रहा है...');
+      setBusy(button, true, 'लॉगिन हो रहा है...');
 
-      db.collection('users').where('phone', '==', phone).get()
-        .then(function (snapshot) {
-          if (snapshot.empty) throw new Error('इस मोबाइल नंबर से कोई सदस्य पंजीकृत नहीं है।');
+      db.collection('users')
+        .where('phone', '==', phone)
+        .get()
+        .then(function (snap) {
+          if (snap.empty) {
+            throw new Error('इस नंबर से सदस्य नहीं मिला।');
+          }
 
           var keys = [];
-          snapshot.forEach(function (doc) {
-            var userData = doc.data() || {};
-            if (userData.authKey) keys.push(userData.authKey);
-            else if (userData.name) keys.push(makeMemberKey(userData.name, phone));
+          snap.forEach(function (doc) {
+            var u = doc.data() || {};
+            if (u.authKey) keys.push(u.authKey);
+            else if (u.name) keys.push(makeMemberKey(u.name, phone));
+          });
+
+          function tryLogin(i) {
+            if (i >= keys.length) {
+              return Promise.reject(new Error('पासवर्ड गलत है।'));
+            }
+            return auth.signInWithEmailAndPassword(keys[i], password)
+              .catch(function () {
+                return tryLogin(i + 1);
+              });
           }
 
-          function tryNext(index) {
-            if (index >= keys.length) {
-              return Promise.reject(new Error('पासवर्ड गलत है या खाता उपलब्ध नहीं है।'));
-            }
-            return auth.signInWithEmailAndPassword(keys[index], password)
-              .catch(function () { return tryNext(index + 1); });
-          }
-          return tryNext(0);
+          return tryLogin(0);
         })
-        .then(function () {
-          showMsg('लॉगिन सफल!');
-        })
-        .catch(function (error) {
-          showMsg(error.message || 'लॉगिन नहीं हो सका।');
+        .catch(function (e) {
+          showMsg('लॉगिन नहीं हुआ: ' + e.message);
         })
         .finally(function () {
-          setButtonBusy(loginButton, false);
+          setBusy(button, false);
         });
     });
   }
 
-  var logoutButton = byId('logoutBtn');
-  if (logoutButton) {
-    logoutButton.addEventListener('click', function () {
+  if (byId('logoutBtn')) {
+    byId('logoutBtn').addEventListener('click', function () {
       auth.signOut().then(function () {
-        currentUserData = null;
-        setSignedOutView();
-        showMsg('आप लॉग आउट हो चुके हैं।');
-      }).catch(function (error) {
-        showMsg('लॉगआउट नहीं हो सका: ' + error.message);
+        setSignedOut();
+        showMsg('आप लॉग आउट हो गए हैं।');
       });
     });
   }
 
-  var publishButton = byId('pubNoticeBtn');
-  if (publishButton) {
-    publishButton.addEventListener('click', function () {
+  if (byId('pubNoticeBtn')) {
+    byId('pubNoticeBtn').addEventListener('click', function () {
       if (!auth.currentUser) {
-        showMsg('सूचना पोस्ट करने के लिए पहले लॉगिन करें।');
+        showMsg('पहले लॉगिन करें।');
         return window.goTab('member');
+      }
+
+      if (!currentUserData ||
+          !['founder', 'ceo'].includes(currentUserData.role)) {
+        return showMsg('सूचना केवल Founder / CEO प्रकाशित कर सकते हैं।');
       }
 
       var title = byId('newNoticeTitle').value.trim();
       var body = byId('newNoticeBody').value.trim();
-      var photoInput = byId('newNoticePhoto');
-      var file = photoInput && photoInput.files ? photoInput.files[0] : null;
-      if (!title || !body) return showMsg('शीर्षक और विवरण दोनों लिखें।');
+      var file = byId('newNoticePhoto').files[0];
+      var button = byId('pubNoticeBtn');
 
-      setButtonBusy(publishButton, true, 'प्रकाशित हो रहा है...');
-      compressImageFile(file, function (photoData, imageError) {
-        if (imageError) {
-          setButtonBusy(publishButton, false);
-          return showMsg(imageError.message);
-        }
+      if (!title || !body) {
+        return showMsg('शीर्षक और विवरण लिखें।');
+      }
 
-        var notice = {
-          title: title,
-          body: body,
-          author: currentUserData && currentUserData.name ? currentUserData.name : 'सदस्य',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-        if (photoData) notice.p
+      setBusy(button, true, 'प्रकाशित हो रहा है...');
+
+      compressPhoto(file)
+        .then(function (photo) {
+          return db.collection('notifications').add({
+            title: title,
+            body: body,
+            photo: photo || '',
+            author: currentUserData.name || '',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        })
+        .then(function () {
+          byId('newNoticeTitle').value = '';
+          byId('newNoticeBody').value = '';
+          byId('newNoticePhoto').value = '';
+          showMsg('सूचना प्रकाशित हो गई!');
+          loadNotices();
+        })
+        .catch(function (e) {
+          showMsg('सूचना प्रकाशित नहीं हुई: ' + e.message);
+        })
+        .finally(function () {
+          setBusy(button, false);
+        });
+    });
+  }
+
+  if (byId('addLeaderBtn')) {
+    byId('addLeaderBtn').addEventListener('click', function () {
+      if (!currentUserData ||
+          !['founder', 'ceo'].includes(currentUserData.role)) {
+        return showMsg('केवल Founder / CEO पदाधिकारी जोड़ सकते हैं।');
+      }
+
+      var name = byId('leaderNameInput').value.trim();
+      var role = byId('leaderRoleInput').value.trim();
+      var area = byId('leaderAreaInput').value.trim();
+      var button = byId('addLeaderBtn');
+
+      if (!name || !role) {
+        return showMsg('नाम और पद भरें।');
+      }
+
+      setBusy(button, true, 'जोड़ा जा रहा है...');
+
+      db.collection('office_bearers').add({
+        name: name,
+        role: role,
+        area: area,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      })
+        .then(function () {
+          showMsg('पदाधिकारी जोड़ दिया गया!');
+          byId('leaderNameInput').value = '';
+          byId('leaderRoleInput').value = '';
+          byId('leaderAreaInput').value = '';
+          loadLeaders();
+        })
+        .catch(function (e) {
+          showMsg('पदाधिकारी नहीं जुड़ सके: ' + e.message);
+        })
+        .finally(function () {
+          setBusy(button, false);
+        });
+    });
+  }
+}
+
+function startKES() {
+  if (firebaseReady) return;
+  firebaseReady = true;
+
+  try {
+    if (!window.firebase) {
+      throw new Error('Firebase SDK लोड नहीं हुआ।');
+    }
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    auth = firebase.auth();
+    db = firebase.firestore();
+
+    bindEvents();
+
+    auth.onAuthStateChanged(function (user) {
+      if (!user) {
+        setSignedOut();
+        return;
+      }
+
+      db.collection('users').doc(user.uid).get()
+        .then(function (doc) {
+          if (doc.exists) {
+            updateDashboard(doc.data());
+          } else {
+            setSignedOut();
+            showMsg('आपकी सदस्य प्रोफ़ाइल नहीं मिली।');
+          }
+        })
+        .catch(function (e) {
+          console.error(e);
+          showMsg('प्रोफ़ाइल लोड नहीं हुई। Firestore Rules जाँचें।');
+        });
+    });
+
+    loadNotices();
+    loadLeaders();
+    updateMemberCount();
+
+    showMsg('KES वेबसाइट तैयार है।');
+  } catch (e) {
+    console.error('KES Error:', e);
+    showMsg('शुरू करने में समस्या: ' + e.message);
+  }
+}
+
+function loadFirebaseSDK() {
+  var scripts = [
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
+  ];
+
+  function next(i) {
+    if (i >= scripts.length) {
+      startKES();
+      return;
+    }
+
+    var s = document.createElement('script');
+    s.src = scripts[i];
+    s.onload = function () {
+      next(i + 1);
+    };
+    s.onerror = function () {
+      showMsg('Firebase SDK लोड नहीं हुआ। इंटरनेट जाँचें।');
+    };
+    document.head.appendChild(s);
+  }
+
+  next(0);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadFirebaseSDK);
+} else {
+  loadFirebaseSDK();
+}
